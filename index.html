@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- এই index.html তৈরি হয় src/ থেকে। এখানে হাতে বদলাবেন না — src/ এ বদলে "python build.py" চালান। -->
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
@@ -90,6 +91,26 @@
         <i class="bi bi-map-fill text-primary"></i>
         <span>সারাদেশের মৌজা ম্যাপ</span>
       </a>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('survey-khatian')">
+        <i class="bi bi-journal-text text-primary"></i>
+        <span>সার্ভে খতিয়ান</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('namjari-khatian')">
+        <i class="bi bi-person-check text-primary"></i>
+        <span>নামজারী খতিয়ান</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('khatian-book')">
+        <i class="bi bi-book text-primary"></i>
+        <span>মৌজা ভিত্তিক খতিয়ান বই</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('dag-book')">
+        <i class="bi bi-list-ol text-primary"></i>
+        <span>মৌজা ভিত্তিক দাগ বই</span>
+      </div>
 
       <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('farayeiz')">
         <i class="bi bi-diagram-3 text-danger"></i>
@@ -253,7 +274,59 @@
             <i class="bi bi-map-fill"></i>
           </div>
           <h3 class="tool-title">সারাদেশের মৌজা ম্যাপ</h3>
-          <p class="tool-desc">১ লক্ষ ৯৪ হাজারের বেশি মৌজা ম্যাপ — বিভাগ, জেলা, উপজেলা ও জরিপের ধরন অনুযায়ী খুঁজে সরাসরি নামিয়ে নিন।</p>
+          <p class="tool-desc">বিভাগ, জেলা, উপজেলা ও জরিপের ধরন অনুযায়ী মৌজা ম্যাপ খুঁজে নামিয়ে নিন — সৌজন্যে eporcha.tech।</p>
+        </div>
+        <div class="tool-footer"><span>টুল খুলুন</span><i class="bi bi-arrow-right"></i></div>
+      </div>
+
+      <!-- Card: সার্ভে খতিয়ান -->
+      <div class="tool-card" data-category="khotian" data-title="সার্ভে খতিয়ান পর্চা অনুসন্ধান CS SA RS BS survey khatian porcha" onclick="AppController.openToolModal('survey-khatian')">
+        <span class="tool-badge badge-featured">নতুন</span>
+        <div>
+          <div class="tool-icon-wrapper" style="background:#dcfce7;color:#15803d">
+            <i class="bi bi-journal-text"></i>
+          </div>
+          <h3 class="tool-title">সার্ভে খতিয়ান</h3>
+          <p class="tool-desc">CS, SA, RS ও BS জরিপের খতিয়ান অনুসন্ধান করুন — সৌজন্যে eporcha.tech।</p>
+        </div>
+        <div class="tool-footer"><span>টুল খুলুন</span><i class="bi bi-arrow-right"></i></div>
+      </div>
+
+      <!-- Card: নামজারী খতিয়ান -->
+      <div class="tool-card" data-category="khotian" data-title="নামজারী নামজারি খতিয়ান মিউটেশন namjari mutation khatian" onclick="AppController.openToolModal('namjari-khatian')">
+        <span class="tool-badge badge-featured">নতুন</span>
+        <div>
+          <div class="tool-icon-wrapper" style="background:#ffe4e6;color:#be123c">
+            <i class="bi bi-person-check"></i>
+          </div>
+          <h3 class="tool-title">নামজারী খতিয়ান</h3>
+          <p class="tool-desc">নামজারী (মিউটেশন) খতিয়ান অনুসন্ধান করুন — সৌজন্যে eporcha.tech।</p>
+        </div>
+        <div class="tool-footer"><span>টুল খুলুন</span><i class="bi bi-arrow-right"></i></div>
+      </div>
+
+      <!-- Card: মৌজা ভিত্তিক খতিয়ান বই -->
+      <div class="tool-card" data-category="khotian" data-title="মৌজা ভিত্তিক খতিয়ান বই তালিকা mouza khatian book" onclick="AppController.openToolModal('khatian-book')">
+        <span class="tool-badge badge-featured">নতুন</span>
+        <div>
+          <div class="tool-icon-wrapper" style="background:#e0f2fe;color:#0369a1">
+            <i class="bi bi-book"></i>
+          </div>
+          <h3 class="tool-title">মৌজা ভিত্তিক খতিয়ান বই</h3>
+          <p class="tool-desc">একটি মৌজার খতিয়ানগুলো একসাথে দেখুন — সৌজন্যে eporcha.tech।</p>
+        </div>
+        <div class="tool-footer"><span>টুল খুলুন</span><i class="bi bi-arrow-right"></i></div>
+      </div>
+
+      <!-- Card: মৌজা ভিত্তিক দাগ বই -->
+      <div class="tool-card" data-category="khotian" data-title="মৌজা ভিত্তিক দাগ বই তালিকা সূচি mouza dag book" onclick="AppController.openToolModal('dag-book')">
+        <span class="tool-badge badge-featured">নতুন</span>
+        <div>
+          <div class="tool-icon-wrapper" style="background:#ffedd5;color:#c2410c">
+            <i class="bi bi-list-ol"></i>
+          </div>
+          <h3 class="tool-title">মৌজা ভিত্তিক দাগ বই</h3>
+          <p class="tool-desc">একটি মৌজার দাগগুলো একসাথে দেখুন — সৌজন্যে eporcha.tech।</p>
         </div>
         <div class="tool-footer"><span>টুল খুলুন</span><i class="bi bi-arrow-right"></i></div>
       </div>
@@ -509,12 +582,9 @@
             <div class="mm-intro" id="mm-intro">
               <div class="mm-intro-ic"><i class="bi bi-map"></i></div>
               <h4>মৌজা ম্যাপ নিন</h4>
-              <p>আর্কাইভ থেকে বেছে নিন, অথবা নিজের ছবি/PDF আপলোড করুন।</p>
+              <p>নিজের মৌজা ম্যাপের ছবি বা PDF আপলোড করুন।</p>
               <div class="mm-intro-btns">
-                <button type="button" class="btn btn-primary" onclick="AppController.mmPick('archive')">
-                  <i class="bi bi-collection"></i> আর্কাইভ থেকে
-                </button>
-                <button type="button" class="btn btn-outline" onclick="AppController.mmPick('file')">
+                <button type="button" class="btn btn-primary" onclick="AppController.mmPick('file')">
                   <i class="bi bi-upload"></i> আপলোড
                 </button>
               </div>
@@ -547,7 +617,7 @@
             <!-- ডান পাশের টুলবার -->
             <div class="mm-tools" id="mm-tools" style="display:none">
               <button type="button" class="mm-tool" data-tool="map" title="ম্যাপ নিন"
-                      onclick="AppController.mmPick('menu')"><i class="bi bi-image"></i><span>ম্যাপ</span></button>
+                      onclick="AppController.mmPick('file')"><i class="bi bi-image"></i><span>ম্যাপ</span></button>
               <button type="button" class="mm-tool" data-tool="draw" title="প্লট আঁকুন"
                       onclick="AppController.mmTool('draw')"><i class="bi bi-pentagon"></i><span>আঁকুন</span></button>
               <button type="button" class="mm-tool" data-tool="point" title="পয়েন্ট এডিট"
@@ -2275,8 +2345,6 @@
 
         </div>
 
-        <!-- VIEW: দাগ পোরশন -->
-        <!-- VIEW: দলিল রেজিস্ট্রেশন খরচ -->
         <!-- VIEW: দলিল রেজিস্ট্রেশন খরচ -->
         <div id="view-dolil-fee" class="tool-view-content" style="display:none">
 
@@ -2594,6 +2662,7 @@
 
         </div>
 
+        <!-- VIEW: দাগ পোরশন -->
         <div id="view-dag-portion" class="tool-view-content" style="display:none">
 
           <div class="fz-panel">
@@ -2932,120 +3001,97 @@
 
         </div>
 
-        <!-- VIEW: সারাদেশের মৌজা ম্যাপ -->
+        <!-- VIEW: সারাদেশের মৌজা ম্যাপ — eporcha.tech এর পাতা, তাদের অনুমতিক্রমে -->
         <div id="view-mouza-map" class="tool-view-content" style="display:none">
 
           <div class="fz-warn" style="margin-bottom:14px">
             <i class="bi bi-info-circle-fill"></i>
-            <span>বিভাগ → জেলা → উপজেলা → জরিপ বেছে নিয়ে মৌজা ম্যাপ নামান।
-            <b>জরিপের ধরন</b> — CS (ক্যাডাস্ট্রাল) · SA (স্টেট একুইজিশন) ·
-            RS (রিভিশনাল) · BS (বর্তমান) · DIYARA (দিয়ারা) · CITY (মহানগর)।
-            একই মৌজার একাধিক জরিপের ম্যাপ থাকতে পারে।</span>
+            <span>সৌজন্যে <b>eporcha.tech</b> — এটি একটি বেসরকারি সাইট, সরকারি নয়।
+            নিচে ম্যাপ ঠিকমতো না দেখালে
+            <a href="https://eporcha.tech/mouza-map" target="_blank" rel="noopener"><b>নতুন ট্যাবে খুলুন</b></a>।</span>
           </div>
 
-          <!-- সারসংক্ষেপ -->
-          <div class="fz-stats" id="mm-summary" style="margin-bottom:14px"></div>
+          <!-- src বসে টুল খোলার সময় (app.js) — নইলে প্রতি ভিজিটেই বাইরের পাতা লোড হতো -->
+          <iframe id="mouza-map-frame" class="ext-frame"
+                  data-src="https://eporcha.tech/mouza-map#mouza-map"
+                  title="মৌজা ম্যাপ — eporcha.tech"
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
 
-          <!-- খোঁজা -->
-          <div class="fz-panel">
-            <div class="fz-panel-head">
-              <span class="fz-badge-num"><i class="bi bi-search"></i></span>
-              <h3>জায়গা খুঁজুন</h3>
-            </div>
-            <div class="fz-panel-body">
-              <div class="fz-search-wrap">
-                <i class="bi bi-search"></i>
-                <input type="text" class="fz-search" id="mm-search"
-                       placeholder="উপজেলা, জেলা বা বিভাগের নাম লিখুন (যেমন কুমারখালী)"
-                       oninput="AppController.searchMouzaMap(this.value)">
-              </div>
-              <div id="mm-search-results"></div>
-            </div>
+        </div>
+
+        <!-- VIEW: সার্ভে খতিয়ান — eporcha.tech এর পাতা, তাদের অনুমতিক্রমে -->
+        <div id="view-survey-khatian" class="tool-view-content" style="display:none">
+
+          <div class="fz-warn" style="margin-bottom:14px">
+            <i class="bi bi-info-circle-fill"></i>
+            <span>সৌজন্যে <b>eporcha.tech</b> — এটি একটি বেসরকারি সাইট, সরকারি নয়।
+            সার্টিফাইড কপির জন্য সরকারি পোর্টাল ব্যবহার করুন। নিচে ঠিকমতো না দেখালে
+            <a href="https://eporcha.tech/survey-khatian" target="_blank" rel="noopener"><b>নতুন ট্যাবে খুলুন</b></a>।</span>
           </div>
 
-          <!-- ধাপে ধাপে বাছাই -->
-          <div class="fz-panel">
-            <div class="fz-panel-head">
-              <span class="fz-badge-num">১</span>
-              <h3>এলাকা বাছুন</h3>
-              <button class="fz-btn-sub" style="flex:none;padding:6px 11px;min-height:34px;font-size:0.78rem"
-                      onclick="AppController.resetMouzaMap()">
-                <i class="bi bi-arrow-counterclockwise"></i> রিসেট
-              </button>
-            </div>
-            <div class="fz-panel-body">
-              <div class="fz-assets">
-                <div class="fz-field">
-                  <div class="fz-field-label"><span><i class="bi bi-geo-alt"></i> বিভাগ</span></div>
-                  <div class="fz-input-wrap fz-select-wrap">
-                    <select id="mm-division" onchange="AppController.onMouzaMapDivision()">
-                      <option value="">লোড হচ্ছে…</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="fz-field">
-                  <div class="fz-field-label"><span><i class="bi bi-pin-map"></i> জেলা</span></div>
-                  <div class="fz-input-wrap fz-select-wrap">
-                    <select id="mm-district" onchange="AppController.onMouzaMapDistrict()" disabled>
-                      <option value="">আগে বিভাগ বাছুন</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="fz-field">
-                  <div class="fz-field-label"><span><i class="bi bi-building"></i> উপজেলা</span></div>
-                  <div class="fz-input-wrap fz-select-wrap">
-                    <select id="mm-upazila" onchange="AppController.onMouzaMapUpazila()" disabled>
-                      <option value="">আগে জেলা বাছুন</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="fz-field">
-                  <div class="fz-field-label"><span><i class="bi bi-layers"></i> জরিপের ধরন</span></div>
-                  <div class="fz-input-wrap fz-select-wrap">
-                    <select id="mm-survey" onchange="AppController.onMouzaMapSurvey()" disabled>
-                      <option value="">আগে উপজেলা বাছুন</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <!-- উপরের ভূমিকা অংশ ঢাকা — "চওড়া:খোঁজার অংশ কত px নিচে" (ডিসেম্বর ২০২৬ এ মাপা) -->
+          <div class="ext-crop">
+          <iframe class="ext-frame" data-crop="320:703,360:667,420:613,600:515,760:489,860:557,1100:521" data-src="https://eporcha.tech/survey-khatian"
+                  title="সার্ভে খতিয়ান — eporcha.tech"
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
           </div>
 
-          <!-- ফাইলের তালিকা -->
-          <div class="fz-panel" id="mm-files-panel" style="display:none">
-            <div class="fz-panel-head">
-              <span class="fz-badge-num">২</span>
-              <h3>ম্যাপের তালিকা</h3>
-              <span class="fz-pill" id="mm-file-count" style="flex:none"></span>
-            </div>
-            <div class="fz-panel-body">
-              <div class="fz-search-wrap" style="margin-bottom:12px">
-                <i class="bi bi-funnel"></i>
-                <input type="text" class="fz-search" id="mm-file-filter"
-                       placeholder="মৌজার নাম বা শিট নম্বর দিয়ে ছাঁকুন"
-                       oninput="AppController.filterMouzaMapFiles(this.value)">
-              </div>
-              <div id="mm-files"></div>
-            </div>
+        </div>
+
+        <!-- VIEW: নামজারী খতিয়ান — eporcha.tech এর পাতা, তাদের অনুমতিক্রমে -->
+        <div id="view-namjari-khatian" class="tool-view-content" style="display:none">
+
+          <div class="fz-warn" style="margin-bottom:14px">
+            <i class="bi bi-info-circle-fill"></i>
+            <span>সৌজন্যে <b>eporcha.tech</b> — এটি একটি বেসরকারি সাইট, সরকারি নয়।
+            সার্টিফাইড কপির জন্য সরকারি পোর্টাল ব্যবহার করুন। নিচে ঠিকমতো না দেখালে
+            <a href="https://eporcha.tech/namjari-khatian" target="_blank" rel="noopener"><b>নতুন ট্যাবে খুলুন</b></a>।</span>
           </div>
 
-          <!-- ডাউনলোডের অবস্থা -->
-          <div class="fz-panel" id="mm-dl-panel" style="display:none">
-            <div class="fz-panel-head">
-              <span class="fz-badge-num"><i class="bi bi-download"></i></span>
-              <h3>নামানো হচ্ছে</h3>
-            </div>
-            <div class="fz-panel-body">
-              <div id="mm-dl"></div>
-            </div>
+          <!-- উপরের ভূমিকা অংশ ঢাকা — "চওড়া:খোঁজার অংশ কত px নিচে" (ডিসেম্বর ২০২৬ এ মাপা) -->
+          <div class="ext-crop">
+          <iframe class="ext-frame" data-crop="320:729,360:667,420:613,600:515,760:489,860:557,1100:521" data-src="https://eporcha.tech/namjari-khatian"
+                  title="নামজারী খতিয়ান — eporcha.tech"
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
           </div>
 
-          <p class="fz-cert-note" style="text-align:left;margin-top:14px">
-            <i class="bi bi-hdd"></i> ম্যাপের ফাইলগুলো বড় (গড়ে ১০ MB), তাই নামাতে
-            কিছুটা সময় লাগে — ধৈর্য ধরুন। বড় ফাইল টুকরো টুকরো করে আনা হয়, তখন কত
-            MB নেমেছে তা দেখতে পাবেন। হাতে গোনা কয়েকটি ফাইল এত বড় যে ব্রাউজারে
-            নামানো যায় না; তালিকায় সেগুলো আলাদা করে চিহ্নিত আছে।
-          </p>
+        </div>
+
+        <!-- VIEW: মৌজা ভিত্তিক খতিয়ান বই — eporcha.tech এর পাতা, তাদের অনুমতিক্রমে -->
+        <div id="view-khatian-book" class="tool-view-content" style="display:none">
+
+          <div class="fz-warn" style="margin-bottom:14px">
+            <i class="bi bi-info-circle-fill"></i>
+            <span>সৌজন্যে <b>eporcha.tech</b> — এটি একটি বেসরকারি সাইট, সরকারি নয়।
+            সার্টিফাইড কপির জন্য সরকারি পোর্টাল ব্যবহার করুন। নিচে ঠিকমতো না দেখালে
+            <a href="https://eporcha.tech/mouza-vittik-khatian" target="_blank" rel="noopener"><b>নতুন ট্যাবে খুলুন</b></a>।</span>
+          </div>
+
+          <!-- উপরের ভূমিকা অংশ ঢাকা — "চওড়া:খোঁজার অংশ কত px নিচে" (ডিসেম্বর ২০২৬ এ মাপা) -->
+          <div class="ext-crop">
+          <iframe class="ext-frame" data-crop="320:677,360:677,420:587,600:551,760:489,860:568,1100:492" data-src="https://eporcha.tech/mouza-vittik-khatian"
+                  title="মৌজা ভিত্তিক খতিয়ান বই — eporcha.tech"
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
+          </div>
+
+        </div>
+
+        <!-- VIEW: মৌজা ভিত্তিক দাগ বই — eporcha.tech এর পাতা, তাদের অনুমতিক্রমে -->
+        <div id="view-dag-book" class="tool-view-content" style="display:none">
+
+          <div class="fz-warn" style="margin-bottom:14px">
+            <i class="bi bi-info-circle-fill"></i>
+            <span>সৌজন্যে <b>eporcha.tech</b> — এটি একটি বেসরকারি সাইট, সরকারি নয়।
+            সার্টিফাইড কপির জন্য সরকারি পোর্টাল ব্যবহার করুন। নিচে ঠিকমতো না দেখালে
+            <a href="https://eporcha.tech/mouza-vittik-dag" target="_blank" rel="noopener"><b>নতুন ট্যাবে খুলুন</b></a>।</span>
+          </div>
+
+          <!-- উপরের ভূমিকা অংশ ঢাকা — "চওড়া:খোঁজার অংশ কত px নিচে" (ডিসেম্বর ২০২৬ এ মাপা) -->
+          <div class="ext-crop">
+          <iframe class="ext-frame" data-crop="320:677,360:677,420:587,600:525,760:489,860:568,1100:492" data-src="https://eporcha.tech/mouza-vittik-dag"
+                  title="মৌজা ভিত্তিক দাগ বই — eporcha.tech"
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
+          </div>
 
         </div>
 

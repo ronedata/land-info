@@ -1,0 +1,59 @@
+        <!-- VIEW: দাগ পোরশন -->
+        <div id="view-dag-portion" class="tool-view-content" style="display:none">
+
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">১</span>
+              <h3>দাগ ও আবেদিত জমি</h3>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-warn" style="margin-bottom:12px">
+                <i class="bi bi-info-circle-fill"></i>
+                <span>সূত্র: <b>অংশ = আবেদিত জমির পরিমাণ ÷ দাগের মোট জমির পরিমাণ</b>।
+                নামজারি বা দলিলে "দাগের মধ্যে অত্র খতিয়ানের অংশ" লিখতে এই হিসাব লাগে।</span>
+              </div>
+
+              <div class="fz-assets">
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-bounding-box"></i> দাগের মোট জমি</span></div>
+                  <div class="fz-input-wrap">
+                    <input type="number" id="dp-total" value="100" inputmode="decimal" oninput="AppController.runDagPortion()">
+                    <span class="fz-unit-suffix">শতক</span>
+                  </div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-pin-map"></i> আবেদিত জমি</span></div>
+                  <div class="fz-input-wrap">
+                    <input type="number" id="dp-applied" value="25" inputmode="decimal" oninput="AppController.runDagPortion()">
+                    <span class="fz-unit-suffix">শতক</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">২</span>
+              <h3>প্রাপ্ত অংশ বা হিস্যা</h3>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-warn" id="dp-warn" style="display:none">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <span id="dp-warn-text"></span>
+              </div>
+
+              <div class="fz-hero">
+                <span class="l">অংশ (দশমিক)</span>
+                <span class="v" id="dp-res-decimal">০.২৫০০০০</span>
+              </div>
+
+              <div class="fz-stats">
+                <div class="fz-stat"><span class="v" id="dp-res-fraction">১/৪</span><span class="l">ভগ্নাংশ</span></div>
+                <div class="fz-stat"><span class="v" id="dp-res-percent">২৫.০০০%</span><span class="l">অংশ (%)</span></div>
+                <div class="fz-stat" style="grid-column:1/-1"><span class="v" id="dp-res-ana" style="font-size:0.98rem">৪ আনা</span><span class="l">আনা-গণ্ডা হিস্যা</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>

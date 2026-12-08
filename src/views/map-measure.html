@@ -1,0 +1,313 @@
+        <!-- VIEW: মৌজা ম্যাপে জমি পরিমাপ -->
+        <div id="view-map-measure" class="tool-view-content mm-wrap" style="display:none">
+
+          <div class="fz-warn">
+            <i class="bi bi-cone-striped"></i>
+            <span><b>এই টুলের কাজ চলছে।</b> এখন স্কেল ঠিক করে প্লট আঁকা ও জমির
+            পরিমাণ বের করা যায়। <b>ভাগবণ্টন, লাইন, বৃত্ত, টেক্সট ও রপ্তানি</b> পরে যোগ হবে।</span>
+          </div>
+
+          <div class="mm-stage" id="mm-stage">
+            <canvas id="mm-canvas"></canvas>
+
+            <!-- শুরুর কার্ড -->
+            <div class="mm-intro" id="mm-intro">
+              <div class="mm-intro-ic"><i class="bi bi-map"></i></div>
+              <h4>মৌজা ম্যাপ নিন</h4>
+              <p>নিজের মৌজা ম্যাপের ছবি বা PDF আপলোড করুন।</p>
+              <div class="mm-intro-btns">
+                <button type="button" class="btn btn-primary" onclick="AppController.mmPick('file')">
+                  <i class="bi bi-upload"></i> আপলোড
+                </button>
+              </div>
+              <input type="file" id="mm-file" accept="image/jpeg,image/png,application/pdf"
+                     style="display:none" onchange="AppController.mmLoadFile(this)">
+            </div>
+
+            <!-- স্কেলের অবস্থা -->
+            <div class="mm-scale-pill" id="mm-scale-pill" style="display:none"
+                 onclick="AppController.mmScaleDialog(true)">
+              <i class="bi bi-rulers"></i><span id="mm-scale-txt">স্কেল ঠিক করুন</span>
+            </div>
+
+            <!-- এই জুমে এক পিক্সেল কত ফুট — নির্ভুলতার সতর্কবাতি -->
+            <div class="mm-prec" id="mm-prec" style="display:none">
+            </div>
+
+            <!-- বাঁ পাশের নিয়ন্ত্রণ -->
+            <div class="mm-left" id="mm-left" style="display:none">
+              <button type="button" class="mm-cbtn" title="বড়" onclick="AppController.mmZoom(1)"><i class="bi bi-plus-lg"></i></button>
+              <button type="button" class="mm-cbtn" title="ছোট" onclick="AppController.mmZoom(-1)"><i class="bi bi-dash-lg"></i></button>
+              <button type="button" class="mm-cbtn" title="পুরোটা" onclick="AppController.mmFit()"><i class="bi bi-arrows-fullscreen"></i></button>
+              <button type="button" class="mm-cbtn" id="mm-history-undo" title="পূর্বাবস্থায় ফিরুন"
+                      onclick="AppController.mmHistoryUndo()" disabled><i class="bi bi-arrow-counterclockwise"></i></button>
+              <button type="button" class="mm-cbtn" id="mm-history-redo" title="আবার করুন"
+                      onclick="AppController.mmHistoryRedo()" disabled><i class="bi bi-arrow-clockwise"></i></button>
+              <button type="button" class="mm-cbtn danger" title="সব মুছুন" onclick="AppController.mmClear()"><i class="bi bi-trash3"></i></button>
+            </div>
+
+            <!-- ডান পাশের টুলবার -->
+            <div class="mm-tools" id="mm-tools" style="display:none">
+              <button type="button" class="mm-tool" data-tool="map" title="ম্যাপ নিন"
+                      onclick="AppController.mmPick('file')"><i class="bi bi-image"></i><span>ম্যাপ</span></button>
+              <button type="button" class="mm-tool" data-tool="draw" title="প্লট আঁকুন"
+                      onclick="AppController.mmTool('draw')"><i class="bi bi-pentagon"></i><span>আঁকুন</span></button>
+              <button type="button" class="mm-tool" data-tool="point" title="পয়েন্ট এডিট"
+                      onclick="AppController.mmTool('point')"><i class="bi bi-bounding-box-circles"></i><span>পয়েন্ট</span></button>
+              <button type="button" class="mm-tool active" data-tool="pan" title="সরান"
+                      onclick="AppController.mmTool('pan')"><i class="bi bi-hand-index"></i><span>প্যান</span></button>
+              <button type="button" class="mm-tool" data-tool="select" title="নির্বাচন"
+                      onclick="AppController.mmTool('select')"><i class="bi bi-cursor"></i><span>নির্বাচন</span></button>
+              <button type="button" class="mm-tool" data-tool="divide" title="ভাগবণ্টন"
+                      onclick="AppController.mmDivideMode()"><i class="bi bi-pie-chart"></i><span>ভাগ</span></button>
+            </div>
+
+            <!-- আঁকার সময় নিচের বার -->
+            <div class="mm-draw-bar" id="mm-draw-bar" style="display:none">
+              <span id="mm-draw-hint">ম্যাপে ক্লিক করে পয়েন্ট বসান</span>
+              <button type="button" class="kmz-mini" id="mm-undo" onclick="AppController.mmUndoPoint()">শেষ পয়েন্ট মুছুন</button>
+              <button type="button" class="kmz-mini" onclick="AppController.mmCancelDraft()">বাতিল</button>
+              <button type="button" class="btn btn-primary btn-sm" id="mm-finish"
+                      onclick="AppController.mmFinish()" disabled>
+                <i class="bi bi-check-lg"></i> প্লট সম্পন্ন
+              </button>
+            </div>
+
+            <!-- পয়েন্ট এডিটের বার -->
+            <div class="mm-draw-bar" id="mm-pt-bar" style="display:none">
+              <span id="mm-pt-hint">কোণার বিন্দু ধরে টানুন · বাহুর গায়ে চাপ দিলে নতুন বিন্দু</span>
+              <button type="button" class="kmz-mini danger" id="mm-pt-del"
+                      onclick="AppController.mmDelVertex()" disabled>
+                <i class="bi bi-x-circle"></i> এই বিন্দু মুছুন
+              </button>
+            </div>
+
+            <!-- নিচে-বাঁয়ে তিন টাইল -->
+            <div class="mm-tiles" id="mm-tiles" style="display:none">
+              <div class="mm-tile"><b id="mm-t-cur">০ শতক</b><span>বর্তমান প্লট</span></div>
+              <div class="mm-tile"><b id="mm-t-tot">০ শতক</b><span>মোট এলাকা</span></div>
+              <div class="mm-tile"><b id="mm-t-cnt">০টি</b><span>সম্পন্ন প্লট</span></div>
+            </div>
+          </div>
+
+          <!-- প্লট তালিকা -->
+          <div class="mm-list-wrap" id="mm-list-wrap" style="display:none">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num"><i class="bi bi-list-ul"></i></span>
+              <h3>প্লটের তালিকা</h3>
+              <span class="fz-pill" id="mm-list-pill">০টি</span>
+              <label class="mm-unit-pick" title="বাহুর মাপ কোন এককে দেখাবে">
+                <i class="bi bi-rulers"></i>
+                <select id="mm-label-unit" onchange="AppController.mmLabelUnit(this.value)"></select>
+              </label>
+            </div>
+            <div id="mm-list" class="mm-list">কোনো প্লট নেই</div>
+          </div>
+
+          <div class="mm-history-wrap" id="mm-history-wrap" style="display:none">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num"><i class="bi bi-clock-history"></i></span>
+              <h3>পরিবর্তনের ইতিহাস</h3>
+              <span class="fz-pill" id="mm-history-pill">১টি</span>
+            </div>
+            <div id="mm-history" class="mm-history"></div>
+          </div>
+
+          <!-- ভাগবণ্টন -->
+          <div class="mm-div-wrap" id="mm-div-wrap" style="display:none">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num"><i class="bi bi-pie-chart"></i></span>
+              <h3>জমি ভাগবণ্টন</h3>
+              <span class="fz-pill" id="mm-div-plot">প্লট বাছুন</span>
+            </div>
+
+            <div class="fz-seg" style="margin-bottom:12px">
+              <button type="button" class="fz-seg-btn active" id="mm-dm-prop"
+                      onclick="AppController.mmDivMode('prop')">আনুপাতিক (শরিকের অংশ)</button>
+              <button type="button" class="fz-seg-btn" id="mm-dm-man"
+                      onclick="AppController.mmDivMode('manual')">ম্যানুয়াল (রেখা টেনে)</button>
+            </div>
+
+            <!-- আনুপাতিক -->
+            <div id="mm-div-prop">
+              <div class="fz-field">
+                <div class="fz-field-label"><span><i class="bi bi-signpost-split"></i> কাটার রেখা কোন বরাবর যাবে</span></div>
+                <div class="fz-input-wrap fz-select-wrap">
+                  <select id="mm-div-side" onchange="AppController.mmDivPreview()"></select>
+                </div>
+                <p class="kmz-hint" style="margin:6px 0 0">
+                  বাহু বাছলে বন্টনের রেখা <b>সেই বাহুর সমান্তরালে</b> যাবে;
+                  দিক বাছলে ভাগ সেই দিক থেকে শুরু হবে।
+                </p>
+              </div>
+
+              <div class="fz-field">
+                <div class="fz-field-label"><span><i class="bi bi-sliders"></i> শরিকের অংশ কীভাবে দেবেন</span></div>
+                <div class="fz-seg fz-seg-sm">
+                  <button type="button" class="fz-seg-btn" id="mm-sm-pct"
+                          onclick="AppController.mmShareMode('pct')">% দিয়ে</button>
+                  <button type="button" class="fz-seg-btn active" id="mm-sm-satak"
+                          onclick="AppController.mmShareMode('satak')">শতক দিয়ে</button>
+                  <button type="button" class="fz-seg-btn" id="mm-sm-equal"
+                          onclick="AppController.mmShareMode('equal')">সমান ভাগে</button>
+                </div>
+              </div>
+
+              <div class="fz-panel-head" style="padding:0;margin:14px 0 8px">
+                <h3 style="font-size:0.95rem">শরিকগণ</h3>
+                <span class="fz-pill" id="mm-share-pill">০ / ০ শতক</span>
+                <button type="button" class="fz-btn-add" onclick="AppController.mmAddShare()">
+                  <i class="bi bi-plus-lg"></i> শরিক যোগ
+                </button>
+              </div>
+              <div id="mm-shares" class="mm-shares"></div>
+
+              <div class="mm-div-actions">
+                <button type="button" class="btn btn-primary" onclick="AppController.mmDoDivide()">
+                  <i class="bi bi-scissors"></i> ভাগ করুন
+                </button>
+                <button type="button" class="btn btn-outline" onclick="AppController.mmClearDivision()">
+                  <i class="bi bi-arrow-counterclockwise"></i> ভাগ মুছুন
+                </button>
+              </div>
+            </div>
+
+            <!-- ম্যানুয়াল -->
+            <div id="mm-div-man" style="display:none">
+              <p class="kmz-hint">
+                প্লটের এক পাশ থেকে অন্য পাশে <b>দুটি ক্লিক</b> করে রেখা টানুন —
+                প্লটটি <b>ক</b> ও <b>খ</b> দুই ভাগে কাটবে।
+              </p>
+              <div class="mm-div-actions">
+                <button type="button" class="btn btn-primary" onclick="AppController.mmStartManualCut()">
+                  <i class="bi bi-pencil"></i> রেখা টানুন
+                </button>
+                <button type="button" class="btn btn-outline" onclick="AppController.mmClearDivision()">
+                  <i class="bi bi-arrow-counterclockwise"></i> ভাগ মুছুন
+                </button>
+              </div>
+            </div>
+
+            <div id="mm-div-result" class="mm-div-result" style="display:none"></div>
+          </div>
+
+          <!-- অগ্রগতি -->
+          <div id="mm-prog" class="kmz-prog" style="display:none">
+            <div class="kmz-prog-bar"><span id="mm-prog-fill"></span></div>
+            <div class="kmz-prog-txt" id="mm-prog-txt">…</div>
+          </div>
+
+          <!-- আর্কাইভ বাছাই -->
+          <div id="mm-arch" class="kmz-arch" style="display:none">
+            <div class="fz-assets kmz-arch-grid">
+              <div class="fz-field"><div class="fz-field-label"><span>বিভাগ</span></div>
+                <div class="fz-input-wrap fz-select-wrap"><select id="mm-div" onchange="AppController.mmArchDiv()"><option>লোড হচ্ছে…</option></select></div></div>
+              <div class="fz-field"><div class="fz-field-label"><span>জেলা</span></div>
+                <div class="fz-input-wrap fz-select-wrap"><select id="mm-dist" onchange="AppController.mmArchDist()" disabled><option>—</option></select></div></div>
+              <div class="fz-field"><div class="fz-field-label"><span>উপজেলা</span></div>
+                <div class="fz-input-wrap fz-select-wrap"><select id="mm-upa" onchange="AppController.mmArchUpa()" disabled><option>—</option></select></div></div>
+              <div class="fz-field"><div class="fz-field-label"><span>জরিপ</span></div>
+                <div class="fz-input-wrap fz-select-wrap"><select id="mm-srv" onchange="AppController.mmArchSrv()" disabled><option>—</option></select></div></div>
+            </div>
+            <div class="fz-field"><div class="fz-field-label"><span><i class="bi bi-search"></i> ফাইল খুঁজুন</span></div>
+              <div class="fz-input-wrap"><input type="text" id="mm-fsearch" placeholder="ম্যাপের নাম" oninput="AppController.mmArchFilter()" disabled></div></div>
+            <div id="mm-arch-list" class="kmz-arch-list">উপরে বিভাগ থেকে জরিপ পর্যন্ত বেছে নিন।</div>
+          </div>
+
+          <!-- স্কেল ডায়ালগ -->
+          <div class="mm-modal" id="mm-scale-modal" style="display:none">
+            <div class="mm-modal-box">
+              <div class="mm-modal-head"><i class="bi bi-rulers"></i> স্কেল সেটিংস</div>
+
+              <!-- দুটি পদ্ধতিই উপরে দেখা যাক — আগে দুটো একসাথে থাকায়
+                   পদ্ধতি ২ পর্দার নিচে পড়ে যেত, স্ক্রল না করলে চোখেই পড়ত না -->
+              <div class="fz-seg mm-scale-tabs">
+                <button type="button" class="fz-seg-btn active" id="mm-tab-1"
+                        onclick="AppController.mmScaleTab(1)">
+                  পদ্ধতি ১ — মৌজার স্কেল
+                </button>
+                <button type="button" class="fz-seg-btn" id="mm-tab-2"
+                        onclick="AppController.mmScaleTab(2)">
+                  পদ্ধতি ২ — ম্যাপ থেকে মাপুন <b>(নিখুঁত)</b>
+                </button>
+              </div>
+
+              <div class="mm-method" id="mm-method-1">
+                <h5>পদ্ধতি ১ — মৌজার স্কেল <span>(নকশার গায়ে লেখা স্কেল ধরে)</span></h5>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span>ম্যাপের স্কেল</span></div>
+                  <div class="fz-input-wrap fz-select-wrap">
+                    <select id="mm-mapscale" onchange="AppController.mmFillBarLengths()"></select>
+                  </div>
+                  <p class="kmz-hint" style="margin:6px 0 0">
+                    <b>কোনটা বাছবেন?</b> নকশার গায়ে লেখা থাকে। <b>1″=330′</b> লেখা
+                    থাকলে ১৬″=১ মাইল — গ্রামের সাধারণ মৌজা ম্যাপ। ঢাকা বা জেলা সদরের
+                    <b>সিটি জরিপ / বি‌আর‌এস</b> নকশা সাধারণত <b>৮০″=১ মাইল</b>।
+                  </p>
+                </div>
+
+                <!-- গুনিয়া ও ফুট স্কেলে এক ঘর কত — বাছাই অনুযায়ী বদলায় -->
+                <div class="mm-gunia" id="mm-gunia"></div>
+                <div class="fz-field">
+                  <div class="fz-field-label">
+                    <span>স্ক্যান DPI</span>
+                    <span class="mm-badge" id="mm-dpi-badge" style="display:none"></span>
+                  </div>
+                  <div class="fz-input-wrap fz-select-wrap"><select id="mm-dpi"></select></div>
+                </div>
+                <p class="kmz-hint" id="mm-dpi-note">
+                  PDF হলে DPI নিজে থেকেই বেরিয়ে আসে — বাছার দরকার নেই।
+                </p>
+                <div class="mm-modal-btns">
+                  <button type="button" class="btn btn-outline" onclick="AppController.mmScaleDialog(false)">বাতিল</button>
+                  <button type="button" class="btn btn-primary" id="mm-scale-save"
+                          onclick="AppController.mmApplyMapScale()">সেভ করুন</button>
+                </div>
+              </div>
+
+              <div class="mm-method alt" id="mm-method-2" style="display:none">
+                <h5>পদ্ধতি ২ — ম্যাপ থেকে মাপুন <span>(সর্বোচ্চ নিখুঁত)</span></h5>
+
+                <!-- ধাপ ১ — কোন দূরত্ব -->
+                <div class="mm-step">
+                  <span class="mm-step-n">১</span>
+                  <div class="mm-step-body">
+                    <b>কত দূরত্ব ধরে মাপবেন, বেছে নিন</b>
+                    <div class="fz-input-wrap fz-select-wrap" style="margin-top:7px">
+                      <select id="mm-barlen" onchange="AppController.mmDrawCalibHelp()"></select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ধাপ ২ — ছবিতে দেখানো কোথায় ক্লিক -->
+                <div class="mm-step">
+                  <span class="mm-step-n">২</span>
+                  <div class="mm-step-body">
+                    <b>নকশার স্কেল-দণ্ডে ঠিক এই দুই জায়গায় ক্লিক করুন</b>
+                    <div class="mm-calib-help" id="mm-calib-help"></div>
+                  </div>
+                </div>
+
+                <!-- ধাপ ৩ — শুরু -->
+                <div class="mm-step">
+                  <span class="mm-step-n">৩</span>
+                  <div class="mm-step-body">
+                    <b>বোতামে চাপ দিন</b> — এই বাক্স বন্ধ হবে, নিচে গুনতি দেখাবে
+                    <button type="button" class="btn btn-purple" style="margin-top:8px"
+                            onclick="AppController.mmStartCalibrate()">
+                      <i class="bi bi-pencil"></i> শুরু করুন — নকশায় ২টি ক্লিক
+                    </button>
+                  </div>
+                </div>
+
+                <p class="kmz-hint" style="margin-top:12px">
+                  <b>স্কেল-দণ্ড না থাকলে?</b> যেকোনো <b>চেনা দূরত্ব</b> চলবে —
+                  যেমন যে দাগের মাপ খতিয়ান থেকে জানেন, তার দুই কোণা। তালিকা থেকে
+                  “অন্য দৈর্ঘ্য” বেছে মাপটা লিখে দিন।
+                  <b>আগে জুম করে নিন</b> — দুই বিন্দু পর্দাজুড়ে যত দূরে, মাপ তত নিখুঁত।
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>

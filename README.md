@@ -67,10 +67,24 @@ python -m http.server 8899
 
 ---
 
+## UI বদলানো
+
+`src/` এ বদল করে `python build.py` চালান, তারপর `src/` ও `index.html` দুটোই
+commit করুন। দুটো মিলছে কি না দেখতে: `python build.py --check`।
+
+নতুন টুল = `src/views/<id>.html` + টেমপ্লেটে `<!-- @include views/<id>.html -->` +
+`src/partials/` এ কার্ড ও ড্রয়ারের লিংক।
+
+---
+
 ## গঠন
 
 ```
-index.html          সব UI, প্রতিটি টুল একটা modal
+index.html          তৈরি হওয়া ফাইল — হাতে বদলাবেন না
+build.py            src/ জোড়া দিয়ে index.html বানায়
+src/index.template.html   পাতার কাঠামো ও script তালিকা
+src/partials/       header · ড্রয়ার · টুল কার্ড · footer
+src/views/          প্রতিটি টুলের আলাদা ফাইল
 css/style.css       ডিজাইন সিস্টেম (CSS variables, ডার্ক মোড)
 css/faraiz.css      শেয়ার্ড মোবাইল-ফার্স্ট UI (.fz-*)
 css/print.css       A4 সনদ ও বিবরণী (.pr-*)

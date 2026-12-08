@@ -2924,3 +2924,23 @@
 .mm-scale-tabs .fz-seg-btn:nth-child(2).active {
   background: #7c3aed; border-color: #7c3aed; color: #fff;
 }
+
+/* বাইরের পাতা (iframe) — মডালের ভেতরে যতটা সম্ভব উঁচু */
+.ext-frame { display: block; width: 100%; height: 75vh; min-height: 420px;
+  border: 1px solid var(--border-color); border-radius: 12px; background: #fff; }
+.ext-crop { overflow: hidden; border: 1px solid var(--border-color); border-radius: 12px; }
+.ext-crop .ext-frame { border: 0; border-radius: 0; min-height: 0; }
+
+/* বাইরের পাতার টুল: ফ্রেমটি মডালের বাকি জায়গায় হুবহু আঁটে, পর্দার বাইরে যায় না।
+   (display ইনলাইন স্টাইলে বসে, তাই !important লাগে) */
+.modal-body.modal-body-ext { display: flex; flex-direction: column; overflow: hidden;
+  padding: 12px; min-height: 0; }
+.modal-body-ext > .tool-view-content[style*="block"] { display: flex !important;
+  flex-direction: column; flex: 1; min-height: 0; }
+.modal-body-ext .fz-warn { flex: none; margin-bottom: 10px !important; }
+.modal-body-ext .ext-crop { flex: 1; min-height: 0; }
+.modal-body-ext .tool-view-content > .ext-frame { flex: 1; height: auto; min-height: 0; }
+@media (max-width: 640px) {
+  .modal-body.modal-body-ext { padding: 8px; }
+  .modal-body-ext .fz-warn { font-size: 0.74rem; padding: 8px 10px; }
+}

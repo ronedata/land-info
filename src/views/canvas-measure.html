@@ -1,0 +1,105 @@
+        <!-- VIEW 1: ক্যানভাস জমি পরিমাপ -->
+        <div id="view-canvas-measure" class="tool-view-content" style="display:none">
+
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">১</span>
+              <h3>জমির বাহু সংখ্যা</h3>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-warn" style="margin-bottom:12px">
+                <i class="bi bi-info-circle-fill"></i>
+                <span>জমির যতগুলো কোণা, ততগুলো বাহু। <b>৩ থেকে ১২</b> বাহু পর্যন্ত মাপা যায়।
+                আকৃতি নির্দিষ্ট করতে বাহুর পাশাপাশি <b>কর্ণের মাপও</b> লাগে —
+                <b>N বাহুর জন্য (N−৩)টি কর্ণ</b>।</span>
+              </div>
+
+              <div class="fz-dead-field" style="max-width:240px">
+                <label>বাহুর সংখ্যা</label>
+                <div class="fz-mini-counter">
+                  <button type="button" onclick="AppController.changeSideCount(-1)">&minus;</button>
+                  <input type="number" id="cm-side-count" value="4" min="3" max="12"
+                         inputmode="numeric" onchange="AppController.rebuildSideInputs()">
+                  <button type="button" onclick="AppController.changeSideCount(1)">+</button>
+                </div>
+              </div>
+
+              <div class="fz-seg" style="margin-top:12px">
+                <button type="button" class="fz-seg-btn" onclick="AppController.setSideCount(3)">ত্রিভুজ (৩)</button>
+                <button type="button" class="fz-seg-btn active" onclick="AppController.setSideCount(4)">চতুর্ভুজ (৪)</button>
+                <button type="button" class="fz-seg-btn" onclick="AppController.setSideCount(5)">পঞ্চভুজ (৫)</button>
+                <button type="button" class="fz-seg-btn" onclick="AppController.setSideCount(6)">ষড়ভুজ (৬)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">২</span>
+              <h3>বাহুর মাপ (ফুট)</h3>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-ag-grid" id="cm-sides"></div>
+            </div>
+          </div>
+
+          <div class="fz-panel" id="cm-diag-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">৩</span>
+              <h3>কর্ণের মাপ (ফুট)</h3>
+            </div>
+            <div class="fz-panel-body">
+              <p style="font-size:0.84rem;color:var(--text-muted);line-height:1.7;margin-bottom:10px">
+                <b>কোণা ১</b> থেকে অন্য কোণাগুলোর সোজা দূরত্ব মাপুন। এতে জমিটি
+                ত্রিভুজে ভাগ হয়ে যায় এবং ক্ষেত্রফল <b>নির্ভুল</b> হয়।
+              </p>
+              <div class="fz-ag-grid" id="cm-diags"></div>
+
+              <label class="fz-opt-row" for="cm-avg" id="cm-avg-row" style="margin-top:12px">
+                <input type="checkbox" id="cm-avg" onchange="AppController.updateCanvasFromInputs()">
+                কর্ণ মাপা নেই — গড় পদ্ধতিতে আনুমানিক হিসাব করুন
+              </label>
+            </div>
+          </div>
+
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">৪</span>
+              <h3>জমির আকৃতি</h3>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-warn" id="cm-error" style="display:none">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <span id="cm-error-text"></span>
+              </div>
+
+              <div class="canvas-wrapper">
+                <canvas id="land-canvas"></canvas>
+              </div>
+              <p style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;text-align:center">
+                মাউস বা আঙুল দিয়ে কোণার বিন্দু টেনে আকৃতি বদলাতে পারবেন।
+                <br>কমলা ড্যাশ রেখাগুলো কর্ণ — এগুলোই জমিকে ত্রিভুজে ভাগ করে।
+              </p>
+            </div>
+          </div>
+
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">৫</span>
+              <h3>ক্ষেত্রফল ফলাফল</h3>
+              <button class="fz-btn-sub" style="flex:none;padding:6px 12px;min-height:34px;font-size:0.78rem"
+                      onclick="AppController.openToolModal('print-studio')">
+                <i class="bi bi-printer"></i> প্রিন্ট রিপোর্ট
+              </button>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-katha-note"></div>
+              <div class="fz-stats">
+                <div class="fz-stat"><span class="v" id="res-canvas-satak">০.০০</span><span class="l">শতক</span></div>
+                <div class="fz-stat"><span class="v" id="res-canvas-katha">০.০০</span><span class="l">কাঠা</span></div>
+                <div class="fz-stat"><span class="v" id="res-canvas-sqft">০.০০</span><span class="l">বর্গফুট</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>

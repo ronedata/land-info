@@ -1,0 +1,78 @@
+        <!-- VIEW: অনুপাত ক্যালকুলেটর -->
+        <div id="view-ratio" class="tool-view-content" style="display:none">
+
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">১</span>
+              <h3>পরিমাণগুলো ও চাহিত মোট</h3>
+              <button class="fz-btn-add" id="rt-add-btn">
+                <i class="bi bi-plus-lg"></i> আরও যোগ
+              </button>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-rows" id="rt-rows"></div>
+
+              <div class="fz-field" style="margin-top:14px">
+                <div class="fz-field-label"><span><i class="bi bi-bullseye"></i> চাহিত মোট (Target)</span></div>
+                <div class="fz-input-wrap">
+                  <input type="number" id="rt-target" value="0" inputmode="decimal" oninput="AppController.runRatio()">
+                </div>
+              </div>
+              <p class="fz-cert-note" style="text-align:left;margin-top:8px">
+                <b>০</b> রাখলে উপরের যোগফলই চাহিত মোট ধরা হবে (তখন কেবল অনুপাত দেখাবে)।
+              </p>
+            </div>
+          </div>
+
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">২</span>
+              <h3>আনুপাতিক ভাগ</h3>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-hero">
+                <span class="l">সরল অনুপাত</span>
+                <span class="v" id="rt-simple">২ : ১ : ১</span>
+                <div class="sub"><span id="rt-sum-line">প্রদত্ত মোট ০ · চাহিত মোট ০</span></div>
+              </div>
+
+              <div class="fz-res-cards" id="rt-res-cards"></div>
+              <div class="fz-res-table-wrap">
+                <table class="custom-table">
+                  <thead>
+                    <tr>
+                      <th style="width:8%">ক্রমিক</th>
+                      <th>প্রদত্ত পরিমাণ</th>
+                      <th>অনুপাত (দশমিক)</th>
+                      <th>শতকরা (%)</th>
+                      <th>প্রাপ্য ভাগ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rt-res-tbody"></tbody>
+                  <tfoot id="rt-res-tfoot"></tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">৩</span>
+              <h3>ইনলাইন ক্যালকুলেটর</h3>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-field">
+                <div class="fz-field-label"><span><i class="bi bi-calculator"></i> সমীকরণ লিখুন</span></div>
+                <div class="fz-input-wrap">
+                  <input type="text" id="rt-expr" placeholder="যেমন: 54+52+69*5/8"
+                         oninput="AppController.runExpression()">
+                </div>
+              </div>
+              <div class="fz-hero" style="margin-top:12px;margin-bottom:0">
+                <span class="l">ফলাফল</span>
+                <span class="v" id="rt-expr-res">০</span>
+              </div>
+            </div>
+          </div>
+
+        </div>

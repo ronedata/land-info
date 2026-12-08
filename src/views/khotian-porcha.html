@@ -1,0 +1,181 @@
+        <!-- VIEW: খতিয়ান বিশ্লেষণ (পর্চার হিসাব) -->
+        <div id="view-khotian-porcha" class="tool-view-content" style="display:none">
+
+          <div class="fz-warn" style="margin-bottom:14px">
+            <i class="bi bi-info-circle-fill"></i>
+            <span>প্রতিটি দাগে দুটো পরিমাণ আলাদা করে দিন — <b>দাগের মোট জমি</b>
+            (গোটা দাগে যত, ঐচ্ছিক) এবং <b>খতিয়ানে দাগের জমি</b> (এই খতিয়ানে
+            যতটুকু নিবন্ধিত)। <b>বিশ্লেষণ হবে খতিয়ানে দাগের জমির উপর।</b></span>
+          </div>
+
+          <div class="fz-btn-row" style="margin-bottom:16px">
+            <button class="fz-btn-sub" onclick="AppController.loadPorchaSample()">
+              <i class="bi bi-magic"></i> নমুনা তথ্য লোড করুন
+            </button>
+            <button class="fz-btn-sub" onclick="AppController.resetPorcha()">
+              <i class="bi bi-arrow-counterclockwise"></i> নতুন রিপোর্ট
+            </button>
+          </div>
+
+          <!-- ধাপ ১ — খতিয়ানের পরিচিতি -->
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">১</span>
+              <h3>খতিয়ানের পরিচিতি</h3>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-assets">
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-building"></i> জেলা</span></div>
+                  <div class="fz-input-wrap"><input type="text" id="kp-district" placeholder="যেমন মুন্সীগঞ্জ"></div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-geo"></i> উপজেলা</span></div>
+                  <div class="fz-input-wrap"><input type="text" id="kp-upazila" placeholder="যেমন শ্রীনগর"></div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-map"></i> মৌজার নাম</span></div>
+                  <div class="fz-input-wrap"><input type="text" id="kp-mouza" placeholder="মৌজার নাম লিখুন"></div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-hash"></i> জে.এল. নং</span></div>
+                  <div class="fz-input-wrap"><input type="text" id="kp-jl" placeholder="যেমন ৮৫"></div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-journal-text"></i> খতিয়ানের ধরণ</span></div>
+                  <div class="fz-input-wrap fz-select-wrap">
+                    <select id="kp-type" onchange="AppController.onPorchaKhTypeChange()"></select>
+                  </div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-file-earmark-text"></i> খতিয়ান নং</span></div>
+                  <div class="fz-input-wrap"><input type="text" id="kp-khotian-no" placeholder="যেমন ২৩৪"></div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-rulers"></i> জমির একক</span></div>
+                  <div class="fz-input-wrap fz-select-wrap">
+                    <select id="kp-unit" onchange="AppController.runPorcha()">
+                      <option value="শতক">শতক</option>
+                      <option value="একর">একর</option>
+                      <option value="কাঠা">কাঠা</option>
+                      <option value="বিঘা">বিঘা</option>
+                      <option value="বর্গফুট">বর্গফুট</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-123"></i> দশমিকের পর ঘর</span></div>
+                  <div class="fz-input-wrap fz-select-wrap">
+                    <select id="kp-decimals" onchange="AppController.runPorcha()">
+                      <option value="2">২ ঘর</option>
+                      <option value="3">৩ ঘর</option>
+                      <option value="4" selected>৪ ঘর</option>
+                      <option value="6">৬ ঘর</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <p class="fz-cert-note" id="kp-type-hint" style="text-align:left;margin:10px 0 0"></p>
+              <div class="fz-katha-note" style="margin-top:10px"></div>
+            </div>
+          </div>
+
+          <!-- ধাপ ২ — মালিকের তথ্য ও অংশ -->
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">২</span>
+              <h3>মালিকের তথ্য ও অংশ</h3>
+              <span class="fz-pill" id="kp-hissa-badge" style="flex:none">—</span>
+              <button class="fz-btn-add" onclick="AppController.addPorchaOwner()">
+                <i class="bi bi-plus-lg"></i> আরো মালিক
+              </button>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-assets" style="margin-bottom:12px">
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-people"></i> মোট মালিক (খতিয়ানে)</span></div>
+                  <div class="fz-input-wrap">
+                    <input type="text" id="kp-total-owners" inputmode="numeric" placeholder="যেমন ৪"
+                           oninput="AppController.onPorchaTotalOwners(this)">
+                  </div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-person-check"></i> বিশ্লেষণ করছেন</span></div>
+                  <div class="fz-input-wrap">
+                    <input type="text" id="kp-analyze-count" readonly>
+                  </div>
+                </div>
+              </div>
+
+              <p class="fz-cert-note" style="text-align:left;margin:0 0 12px">
+                মোট মালিকের মধ্যে নির্দিষ্ট কয়েকজনের বিশ্লেষণ করতে পারেন — প্রতিটি
+                মালিকের অংশ সরাসরি লিখুন। <b>বাকি মালিকদের অংশ আলাদা করে দেখানো হবে</b>,
+                কারো অংশ বাড়িয়ে দেওয়া হবে না।
+              </p>
+
+              <div style="margin-bottom:6px;font-size:0.86rem;font-weight:600">অংশ দেওয়ার ধরন</div>
+              <div class="fz-seg" id="kp-type-seg" style="margin-bottom:14px"></div>
+              <div class="fz-rows" id="kp-owner-rows"></div>
+            </div>
+          </div>
+
+          <!-- ধাপ ৩ — দাগের তথ্য -->
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">৩</span>
+              <h3>দাগের তথ্য</h3>
+              <span class="fz-pill" id="kp-dag-total" style="flex:none">—</span>
+              <button class="fz-btn-add" onclick="AppController.addPorchaDag()">
+                <i class="bi bi-plus-lg"></i> নতুন দাগ
+              </button>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-rows" id="kp-dag-rows"></div>
+            </div>
+          </div>
+
+          <!-- ধাপ ৪ — রিপোর্টকারীর তথ্য -->
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">৪</span>
+              <h3>রিপোর্টকারীর তথ্য (ঐচ্ছিক)</h3>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-assets">
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-person"></i> রিপোর্টকারীর নাম</span></div>
+                  <div class="fz-input-wrap"><input type="text" id="kp-rep-name" placeholder="পূর্ণ নাম"></div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-award"></i> পদবি</span></div>
+                  <div class="fz-input-wrap"><input type="text" id="kp-rep-title" placeholder="যেমন সার্ভেয়ার, আইনজীবী"></div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-telephone"></i> মোবাইল নং</span></div>
+                  <div class="fz-input-wrap"><input type="text" id="kp-rep-mobile" placeholder="যেমন ০১৭০০০০০০০০"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ধাপ ৫ — রিপোর্ট -->
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">৫</span>
+              <h3>খতিয়ান বিশ্লেষণ রিপোর্ট</h3>
+              <button class="fz-btn-sub" style="flex:none;padding:6px 12px;min-height:34px;font-size:0.78rem"
+                      onclick="AppController.printPorcha()">
+                <i class="bi bi-printer"></i> প্রিন্ট
+              </button>
+            </div>
+            <div class="fz-panel-body">
+              <div id="kp-warn"></div>
+              <div id="kp-summary"></div>
+              <div id="kp-dag-table"></div>
+              <div id="kp-owner-reports"></div>
+              <div id="kp-matrix-wrap" class="fz-only-desktop"></div>
+              <div id="kp-tofasil"></div>
+            </div>
+          </div>
+
+        </div>

@@ -1,0 +1,105 @@
+        <!-- VIEW 5: Unit Converter -->
+        <div id="view-unit-converter" class="tool-view-content" style="display:none">
+
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">১</span>
+              <h3>যে পরিমাণ রূপান্তর করবেন</h3>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-assets">
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-123"></i> পরিমাণ</span></div>
+                  <div class="fz-input-wrap">
+                    <input type="number" id="uc-input-val" value="10" inputmode="decimal" oninput="AppController.runUnitConverter()">
+                  </div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-rulers"></i> একক</span></div>
+                  <div class="fz-input-wrap fz-select-wrap">
+                    <select id="uc-input-unit" onchange="AppController.runUnitConverter()">
+                      <option value="satak">শতক / ডেসিমেল</option>
+                      <option value="katha">কাঠা</option>
+                      <option value="bigha">বিঘা</option>
+                      <option value="acre">একর</option>
+                      <option value="sqft">বর্গফুট</option>
+                      <option value="ajutangsha">অযুতাংশ</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- কাঠার মাপ — অঞ্চলভেদে আলাদা -->
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">২</span>
+              <h3>কাঠার মাপ নির্বাচন</h3>
+            </div>
+            <div class="fz-panel-body">
+
+              <div class="fz-warn" style="margin-bottom:12px">
+                <i class="bi bi-info-circle-fill"></i>
+                <span>বাংলাদেশে <b>কাঠার মাপ অঞ্চলভেদে আলাদা</b>। শতক, একর ও বর্গফুট
+                সব জায়গায় একই, কিন্তু কাঠা ও বিঘা এলাকাভেদে বদলায়।
+                <b>২০ কাঠা = ১ বিঘা</b> — কাঠার মান যাই হোক না কেন।</span>
+              </div>
+
+              <div class="fz-seg" id="uc-katha-seg">
+                <button type="button" class="fz-seg-btn active" data-katha="standard"
+                        onclick="AppController.setKathaMode('standard')">
+                  স্ট্যান্ডার্ড<br><small style="font-weight:600;opacity:.8">১.৬৫ শতক</small>
+                </button>
+                <button type="button" class="fz-seg-btn" data-katha="wide"
+                        onclick="AppController.setKathaMode('wide')">
+                  চওড়া কাঠা<br><small style="font-weight:600;opacity:.8">২.৬০ শতক</small>
+                </button>
+                <button type="button" class="fz-seg-btn" data-katha="custom"
+                        onclick="AppController.setKathaMode('custom')">
+                  কাস্টম<br><small style="font-weight:600;opacity:.8">নিজে লিখুন</small>
+                </button>
+              </div>
+
+              <div class="fz-field" id="uc-katha-custom-wrap" style="display:none;margin-top:12px">
+                <div class="fz-field-label"><span><i class="bi bi-pencil"></i> ১ কাঠা = কত শতক?</span></div>
+                <div class="fz-input-wrap">
+                  <input type="number" step="0.0001" id="uc-katha-custom" value="1.65" inputmode="decimal"
+                         oninput="AppController.setKathaMode('custom')">
+                  <span class="fz-unit-suffix">শতক</span>
+                </div>
+              </div>
+
+              <div class="fz-stats" style="margin-top:12px">
+                <div class="fz-stat"><span class="v" id="uc-basis-katha-satak">১.৬৫</span><span class="l">১ কাঠা = কত শতক</span></div>
+                <div class="fz-stat"><span class="v" id="uc-basis-katha-sqft">৭২০</span><span class="l">১ কাঠা = কত বর্গফুট</span></div>
+                <div class="fz-stat"><span class="v" id="uc-basis-bigha-satak">৩৩.০৬</span><span class="l">১ বিঘা = কত শতক</span></div>
+                <div class="fz-stat"><span class="v" id="uc-basis-bigha-sqft">১৪৪০০</span><span class="l">১ বিঘা = কত বর্গফুট</span></div>
+              </div>
+
+              <p class="fz-cert-note" style="text-align:left;margin-top:10px">
+                এই সেটিং সব টুলে প্রযোজ্য হবে (হিস্যা, খতিয়ান, জমি পরিমাপ) এবং
+                আপনার ব্রাউজারে সংরক্ষিত থাকবে।
+              </p>
+
+            </div>
+          </div>
+
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">৩</span>
+              <h3>অন্যান্য এককে রূপান্তর</h3>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-stats">
+                <div class="fz-stat"><span class="v" id="uc-res-satak">০.০০</span><span class="l">শতক / ডেসিমেল</span></div>
+                <div class="fz-stat"><span class="v" id="uc-res-katha">০.০০</span><span class="l">কাঠা</span></div>
+                <div class="fz-stat"><span class="v" id="uc-res-bigha">০.০০</span><span class="l">বিঘা</span></div>
+                <div class="fz-stat"><span class="v" id="uc-res-acre">০.০০</span><span class="l">একর</span></div>
+                <div class="fz-stat"><span class="v" id="uc-res-sqft">০.০০</span><span class="l">বর্গফুট</span></div>
+                <div class="fz-stat"><span class="v" id="uc-res-ajutangsha">০.০০</span><span class="l">অযুতাংশ</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>

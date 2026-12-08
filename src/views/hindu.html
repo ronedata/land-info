@@ -1,0 +1,181 @@
+        <!-- VIEW: হিন্দু উত্তরাধিকার (দায়ভাগ) -->
+        <div id="view-hindu" class="tool-view-content" style="display:none">
+
+          <!-- ধাপ নির্দেশক -->
+          <div class="fz-stepper">
+            <div class="fz-step active" id="hd-step-1"><span class="fz-step-num">১</span> উত্তরাধিকারী</div>
+            <i class="bi bi-chevron-right fz-step-sep"></i>
+            <div class="fz-step" id="hd-step-2"><span class="fz-step-num">২</span> সম্পদের বিবরণ</div>
+            <i class="bi bi-chevron-right fz-step-sep"></i>
+            <div class="fz-step" id="hd-step-3"><span class="fz-step-num">৩</span> ফলাফল</div>
+          </div>
+
+          <div class="fz-warn" style="margin-bottom:16px">
+            <i class="bi bi-info-circle-fill"></i>
+            <span>বাংলাদেশে হিন্দু উত্তরাধিকার <b>দায়ভাগ</b> মত অনুযায়ী চলে। ভারতের
+            Hindu Succession Act, ১৯৫৬ এখানে প্রযোজ্য নয়। এই হিসাব
+            <b>পুরুষের নিঃউইল (উইল ছাড়া) সম্পত্তির</b> জন্য।</span>
+          </div>
+
+          <div class="fz-layout">
+
+            <!-- ধাপ ১ — উত্তরাধিকারী -->
+            <div class="fz-panel">
+              <div class="fz-panel-head">
+                <span class="fz-badge-num">১</span>
+                <h3>উত্তরাধিকারীর তালিকা (হিন্দু)</h3>
+                <button class="fz-btn-sub" style="flex:none;padding:6px 11px;min-height:34px;font-size:0.78rem"
+                        onclick="AppController.resetHinduForm()">
+                  <i class="bi bi-arrow-counterclockwise"></i> রিসেট
+                </button>
+              </div>
+
+              <div class="fz-selected-bar" id="hd-selected-bar">
+                <span class="fz-selected-empty">এখনো কোনো উত্তরাধিকারী নির্বাচন করা হয়নি</span>
+              </div>
+
+              <div class="fz-panel-body">
+                <div class="fz-search-wrap">
+                  <i class="bi bi-search"></i>
+                  <input type="text" class="fz-search" id="hd-heir-search"
+                         placeholder="উত্তরাধিকারী খুঁজুন (যেমন: পুত্র, বিধবা, কন্যা)..."
+                         oninput="AppController.filterHinduHeirs(this.value)">
+                </div>
+                <div id="hd-heir-wrapper"></div>
+              </div>
+            </div>
+
+            <!-- ধাপ ২ — সম্পদ -->
+            <div class="fz-panel">
+              <div class="fz-panel-head">
+                <span class="fz-badge-num">২</span>
+                <h3>সম্পদের বিবরণ</h3>
+              </div>
+              <div class="fz-panel-body">
+                <div class="fz-assets">
+                  <div class="fz-field" style="grid-column:1/-1">
+                    <div class="fz-field-label">
+                      <span><i class="bi bi-map-fill"></i> জমি</span>
+                      <div class="fz-unit-toggle">
+                        <button class="fz-unit-btn active" id="hd-unit-dec"
+                                onclick="AppController.setHinduUnit('decimal')">শতাংশ</button>
+                        <button class="fz-unit-btn" id="hd-unit-acr"
+                                onclick="AppController.setHinduUnit('acre')">একর</button>
+                      </div>
+                    </div>
+                    <div class="fz-input-wrap">
+                      <input type="text" id="hd-land-input" value="১০০" placeholder="০" inputmode="decimal">
+                      <span class="fz-unit-suffix" id="hd-land-unit-label">শতাংশ</span>
+                    </div>
+                  </div>
+
+                  <div class="fz-field">
+                    <div class="fz-field-label"><span><i class="bi bi-gem"></i> স্বর্ণ</span></div>
+                    <div class="fz-input-wrap">
+                      <input type="text" id="hd-gold-input" value="০" placeholder="০" inputmode="decimal">
+                      <span class="fz-unit-suffix">ভরি</span>
+                    </div>
+                  </div>
+
+                  <div class="fz-field">
+                    <div class="fz-field-label"><span><i class="bi bi-circle-half"></i> রৌপ্য</span></div>
+                    <div class="fz-input-wrap">
+                      <input type="text" id="hd-silver-input" value="০" placeholder="০" inputmode="decimal">
+                      <span class="fz-unit-suffix">ভরি</span>
+                    </div>
+                  </div>
+
+                  <div class="fz-field" style="grid-column:1/-1">
+                    <div class="fz-field-label"><span><i class="bi bi-cash-stack"></i> নগদ মুদ্রা</span></div>
+                    <div class="fz-input-wrap">
+                      <input type="text" id="hd-cash-input" value="০" placeholder="০" inputmode="decimal">
+                      <span class="fz-unit-suffix">টাকা</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="fz-actions">
+                  <button class="fz-btn-main" onclick="AppController.calculateHindu()">
+                    <i class="bi bi-calculator-fill"></i> ফলাফল দেখুন
+                  </button>
+                  <div class="fz-btn-row">
+                    <button class="fz-btn-sub" onclick="AppController.printHindu()">
+                      <i class="bi bi-printer"></i> সনদ প্রিন্ট
+                    </button>
+                    <button class="fz-btn-sub" onclick="AppController.resetHinduForm()">
+                      <i class="bi bi-arrow-counterclockwise"></i> রিসেট
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ধাপ ৩ — ফলাফল -->
+          <div class="fz-result" id="hd-result-section" style="display:none">
+            <div class="fz-panel">
+              <div class="fz-panel-head">
+                <span class="fz-badge-num">৩</span>
+                <h3>বন্টনের ফলাফল</h3>
+                <button class="fz-btn-sub" style="flex:none;padding:6px 12px;min-height:34px;font-size:0.78rem"
+                        onclick="AppController.printHindu()">
+                  <i class="bi bi-printer"></i> সনদ প্রিন্ট
+                </button>
+              </div>
+
+              <div class="fz-panel-body">
+
+                <!-- সীমিত স্বত্বের সতর্কবার্তা -->
+                <div class="fz-warn" id="hd-limited-warn" style="display:none">
+                  <i class="bi bi-exclamation-triangle-fill"></i>
+                  <span id="hd-limited-text"></span>
+                </div>
+
+                <div class="fz-res-cards" id="hd-res-cards"></div>
+
+                <div class="fz-res-table-wrap">
+                  <table class="custom-table">
+                    <thead id="hd-res-thead"></thead>
+                    <tbody id="hd-res-tbody"></tbody>
+                  </table>
+                </div>
+
+                <label class="fz-opt-row" for="hd-chk-fraction">
+                  <input type="checkbox" id="hd-chk-fraction" onchange="AppController.renderHinduResults()">
+                  ভগ্নাংশ ও শতাংশ (%) দেখুন
+                </label>
+
+                <div class="fz-chart-box">
+                  <h4>গ্রাফিক্যাল ভিউ</h4>
+                  <div style="width:100%;max-width:230px;margin:0 auto">
+                    <canvas id="hd-res-chart"></canvas>
+                  </div>
+                </div>
+
+                <div class="fz-steps-box">
+                  <h4><i class="bi bi-list-ol"></i> হিসাবের ধাপ সমূহ</h4>
+                  <ol id="hd-res-steps"></ol>
+                </div>
+
+                <div class="fz-warn" style="margin-top:16px;margin-bottom:0">
+                  <i class="bi bi-shield-exclamation"></i>
+                  <span>হিন্দু উত্তরাধিকার আইন বাংলাদেশে অসংহিতাবদ্ধ ও ব্যাখ্যাসাপেক্ষ।
+                  জটিল ক্ষেত্রে অভিজ্ঞ আইনজীবীর মাধ্যমে চূড়ান্ত করুন। এই ফলাফলের
+                  আইনগত দায় কর্তৃপক্ষ নেবে না।</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="fz-sticky">
+            <div class="fz-sticky-info">
+              <b id="hd-sticky-count">০</b> জন উত্তরাধিকারী নির্বাচিত
+            </div>
+            <button class="fz-btn-main" onclick="AppController.calculateHindu()">
+              <i class="bi bi-calculator-fill"></i> ফলাফল
+            </button>
+          </div>
+
+        </div>

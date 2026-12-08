@@ -1,0 +1,316 @@
+        <!-- VIEW: দলিল রেজিস্ট্রেশন খরচ -->
+        <div id="view-dolil-fee" class="tool-view-content" style="display:none">
+
+          <div class="fz-warn" style="margin-bottom:16px">
+            <i class="bi bi-info-circle-fill"></i>
+            <span>হার-সূত্র: <b>নিবন্ধন অধিদপ্তর</b> — "দলিল রেজিস্ট্রেশন সংক্রান্ত ফিস,
+            স্ট্যাম্প শুল্ক ও করাদির হার", প্রকাশ <b>১৬ সেপ্টেম্বর ২০২৫</b> (সারণি ০১–০৫ সহ)।
+            সরকার হার বদলাতে পারে —
+            <a href="https://rd.gov.bd/pages/static-pages/6922dc81933eb65569e10b8b" target="_blank"
+               rel="noopener" style="color:var(--primary);font-weight:700;text-decoration:underline">অফিসিয়াল
+            তালিকা দেখে নিন</a>।</span>
+          </div>
+
+          <!-- ধাপ ১ — দলিল -->
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">১</span>
+              <h3>দলিলের তথ্য</h3>
+              <button class="fz-btn-sub" style="flex:none;padding:6px 11px;min-height:34px;font-size:0.78rem"
+                      onclick="AppController.resetDolilFee()">
+                <i class="bi bi-arrow-counterclockwise"></i> রিসেট
+              </button>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-field" style="margin-bottom:12px">
+                <div class="fz-field-label"><span><i class="bi bi-file-earmark-text"></i> দলিলের ধরন</span></div>
+                <div class="fz-input-wrap fz-select-wrap">
+                  <select id="df-deed" onchange="AppController.runDolilFee()"></select>
+                </div>
+              </div>
+              <p class="fz-cert-note" id="df-deed-note" style="text-align:left;margin:-6px 0 12px"></p>
+
+              <div class="fz-assets">
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-translate"></i> দলিলের ভাষা</span></div>
+                  <div class="fz-input-wrap fz-select-wrap">
+                    <select id="df-lang" onchange="AppController.runDolilFee()">
+                      <option value="bn">বাংলা</option>
+                      <option value="en">English (এন-ফি দ্বিগুণ)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-building"></i> জেলা</span></div>
+                  <div class="fz-input-wrap fz-select-wrap">
+                    <select id="df-district" onchange="AppController.runDolilFee()"></select>
+                  </div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-file-text"></i> দলিলের পৃষ্ঠা</span></div>
+                  <div class="fz-input-wrap">
+                    <input type="number" id="df-pages" value="10" min="1" inputmode="numeric"
+                           oninput="AppController.runDolilFee()">
+                  </div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-files"></i> নকলের পৃষ্ঠা</span></div>
+                  <div class="fz-input-wrap">
+                    <input type="number" id="df-copies" value="0" min="0" inputmode="numeric"
+                           oninput="AppController.runDolilFee()">
+                  </div>
+                </div>
+              </div>
+
+              <!-- নকল দলিলের জন্য -->
+              <label class="fz-opt-row" for="df-orig-stamp" id="df-orig-row" style="display:none">
+                <input type="checkbox" id="df-orig-stamp" onchange="AppController.runDolilFee()">
+                মূল দলিলের স্ট্যাম্প শুল্ক ১,০০০ টাকা বা তদনিম্ন
+              </label>
+
+              <!-- ইজারার জন্য -->
+              <div id="df-lease-wrap" style="display:none;margin-top:12px">
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-calendar-range"></i> ইজারার মেয়াদ</span></div>
+                  <div class="fz-input-wrap fz-select-wrap">
+                    <select id="df-lease-term" onchange="AppController.runDolilFee()"></select>
+                  </div>
+                </div>
+                <label class="fz-opt-row" for="df-lease-10" style="margin-top:8px">
+                  <input type="checkbox" id="df-lease-10" onchange="AppController.runDolilFee()">
+                  ইজারার মেয়াদ ১০ বছরের বেশি (অতিরিক্ত ৪% কর)
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- ধাপ ২ — জমি -->
+          <div class="fz-panel" id="df-land-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">২</span>
+              <h3>জমির পরিমাণ ও মূল্য</h3>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-assets">
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-map"></i> জমির পরিমাণ</span></div>
+                  <div class="fz-input-wrap">
+                    <input type="number" id="df-land-qty" value="10" inputmode="decimal"
+                           oninput="AppController.runDolilFee()">
+                  </div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-rulers"></i> পরিমাপের একক</span></div>
+                  <div class="fz-input-wrap fz-select-wrap">
+                    <select id="df-land-unit" onchange="AppController.runDolilFee()"></select>
+                  </div>
+                </div>
+
+                <div class="fz-field" style="grid-column:1/-1">
+                  <div class="fz-field-label">
+                    <span><i class="bi bi-cash-stack"></i> <span id="df-value-label">জমির মূল্য</span></span>
+                    <button class="fz-unit-btn active" onclick="AppController.calcFromMouzaRate()"
+                            title="মৌজা রেট × পরিমাণ থেকে হিসাব করুন">
+                      <i class="bi bi-calculator"></i> রেট থেকে
+                    </button>
+                  </div>
+                  <div class="fz-input-wrap">
+                    <input type="number" id="df-value" value="5000000" inputmode="decimal"
+                           oninput="AppController.runDolilFee()">
+                    <span class="fz-unit-suffix">টাকা</span>
+                  </div>
+                </div>
+
+                <div class="fz-field" style="grid-column:1/-1">
+                  <div class="fz-field-label"><span><i class="bi bi-tag"></i> মৌজা রেট (প্রতি শতক)</span></div>
+                  <div class="fz-input-wrap">
+                    <input type="number" id="df-mouza-rate" value="0" inputmode="decimal" placeholder="০">
+                    <span class="fz-unit-suffix">টাকা</span>
+                  </div>
+                </div>
+
+                <!-- ঋণ (বন্ধকী) -->
+                <div class="fz-field" id="df-loan-wrap" style="display:none;grid-column:1/-1">
+                  <div class="fz-field-label"><span><i class="bi bi-bank"></i> মঞ্জুরিকৃত ঋণের পরিমাণ</span></div>
+                  <div class="fz-input-wrap">
+                    <input type="number" id="df-loan" value="0" inputmode="decimal"
+                           oninput="AppController.runDolilFee()">
+                    <span class="fz-unit-suffix">টাকা</span>
+                  </div>
+                </div>
+
+                <!-- পণমূল্য (POA) -->
+                <div class="fz-field" id="df-consid-wrap" style="display:none;grid-column:1/-1">
+                  <div class="fz-field-label"><span><i class="bi bi-cash"></i> পণমূল্য</span></div>
+                  <div class="fz-input-wrap">
+                    <input type="number" id="df-consid" value="0" inputmode="decimal"
+                           oninput="AppController.runDolilFee()">
+                    <span class="fz-unit-suffix">টাকা</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ধাপ ৩ — এলাকা ও কর -->
+          <div class="fz-panel" id="df-area-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">৩</span>
+              <h3>এলাকা ও করের হার</h3>
+            </div>
+            <div class="fz-panel-body">
+
+              <div class="fz-field" style="margin-bottom:12px">
+                <div class="fz-field-label"><span><i class="bi bi-buildings"></i> স্থানীয় সরকার / কর্তৃপক্ষ</span></div>
+                <div class="fz-input-wrap fz-select-wrap">
+                  <select id="df-localtax" onchange="AppController.runDolilFee()"></select>
+                </div>
+              </div>
+
+              <div id="df-src125-wrap">
+                <div class="fz-field" style="margin-bottom:12px">
+                  <div class="fz-field-label"><span><i class="bi bi-geo-alt"></i> জমির অবস্থান (সারণি ০১/০২)</span></div>
+                  <div class="fz-input-wrap fz-select-wrap">
+                    <select id="df-land-area" onchange="AppController.runDolilFee()"></select>
+                  </div>
+                </div>
+
+                <div class="fz-field" style="margin-bottom:12px">
+                  <div class="fz-field-label"><span><i class="bi bi-diagram-3"></i> এলাকার শ্রেণি</span></div>
+                  <div class="fz-input-wrap fz-select-wrap">
+                    <select id="df-land-class" onchange="AppController.runDolilFee()"></select>
+                  </div>
+                </div>
+
+                <p class="fz-cert-note" style="text-align:left;margin-bottom:12px">
+                  উৎসে কর = <b>দলিল মূল্যের নির্দিষ্ট %</b> অথবা <b>শতকপ্রতি নির্দিষ্ট টাকা</b> —
+                  যেটি বেশি। এলাকা ও শ্রেণিভেদে হার আলাদা।
+                </p>
+              </div>
+
+              <label class="fz-opt-row" for="df-dev">
+                <input type="checkbox" id="df-dev" onchange="AppController.runDolilFee()">
+                বিক্রেতা/হস্তান্তরকারী <b>ডেভেলপার বা রিয়েল এস্টেট প্রতিষ্ঠান</b>
+                (ধারা ১২৬ ও VAT প্রযোজ্য)
+              </label>
+
+              <div class="fz-field" id="df-vat-wrap" style="display:none;margin-top:10px">
+                <div class="fz-field-label"><span><i class="bi bi-receipt"></i> VAT এর ধরন</span></div>
+                <div class="fz-input-wrap fz-select-wrap">
+                  <select id="df-vatkind" onchange="AppController.runDolilFee()">
+                    <option value="plot">প্লট / জমি — ২%</option>
+                    <option value="flat_upto">ভবন/ফ্ল্যাট ১–১৬০০ বর্গফুট — ২%</option>
+                    <option value="flat_above">ভবন/ফ্ল্যাট ১৬০০ বর্গফুটের ঊর্ধ্বে — ৪.৫%</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ধাপ ৪ — স্থাপনা -->
+          <div class="fz-panel" id="df-building-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">৪</span>
+              <h3>স্থাপনা / ভবন / ফ্ল্যাট</h3>
+            </div>
+            <div class="fz-panel-body">
+              <label class="fz-opt-row" for="df-has-building">
+                <input type="checkbox" id="df-has-building" onchange="AppController.runDolilFee()">
+                জমির উপর স্থাপনা / ভবন / ফ্ল্যাট আছে
+              </label>
+
+              <div id="df-building-fields" style="display:none;margin-top:12px">
+                <div class="fz-assets">
+                  <div class="fz-field">
+                    <div class="fz-field-label"><span><i class="bi bi-house"></i> স্থাপনার পরিমাপ</span></div>
+                    <div class="fz-input-wrap">
+                      <input type="number" id="df-building-sqft" value="1200" inputmode="decimal"
+                             oninput="AppController.runDolilFee()">
+                      <span class="fz-unit-suffix">বর্গফুট</span>
+                    </div>
+                  </div>
+                  <div class="fz-field">
+                    <div class="fz-field-label"><span><i class="bi bi-cash-stack"></i> স্থাপনার মূল্য</span></div>
+                    <div class="fz-input-wrap">
+                      <input type="number" id="df-building-value" value="0" inputmode="decimal"
+                             oninput="AppController.runDolilFee()">
+                      <span class="fz-unit-suffix">টাকা</span>
+                    </div>
+                  </div>
+                  <div class="fz-field">
+                    <div class="fz-field-label"><span><i class="bi bi-shop"></i> স্থাপনার ধরন</span></div>
+                    <div class="fz-input-wrap fz-select-wrap">
+                      <select id="df-building-kind" onchange="AppController.runDolilFee()">
+                        <option value="res">আবাসিক</option>
+                        <option value="com">বাণিজ্যিক</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="fz-field">
+                    <div class="fz-field-label"><span><i class="bi bi-geo"></i> স্থাপনার শ্রেণি (সারণি ০৩)</span></div>
+                    <div class="fz-input-wrap fz-select-wrap">
+                      <select id="df-building-125" onchange="AppController.runDolilFee()"></select>
+                    </div>
+                  </div>
+                  <div class="fz-field" id="df-b126-wrap" style="grid-column:1/-1;display:none">
+                    <div class="fz-field-label"><span><i class="bi bi-geo-alt"></i> ভবনের অবস্থান (সারণি ০৪ — ডেভেলপার)</span></div>
+                    <div class="fz-input-wrap fz-select-wrap">
+                      <select id="df-building-126" onchange="AppController.runDolilFee()"></select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ধাপ ৫ — খরচের বিবরণী -->
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">৫</span>
+              <h3>খরচের বিবরণী</h3>
+              <button class="fz-btn-sub" style="flex:none;padding:6px 12px;min-height:34px;font-size:0.78rem"
+                      onclick="AppController.printDolilFee()">
+                <i class="bi bi-printer"></i> প্রিন্ট
+              </button>
+            </div>
+            <div class="fz-panel-body">
+
+              <div class="fz-warn" id="df-warn" style="display:none">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <span id="df-warn-text"></span>
+              </div>
+
+              <div class="fz-hero">
+                <span class="l">সর্বমোট রেজিস্ট্রেশন খরচ</span>
+                <span class="v" id="df-total">০ টাকা</span>
+                <div class="sub" id="df-overhead">দলিল মূল্যের ০%</div>
+              </div>
+
+              <div class="fz-res-cards" id="df-cards"></div>
+
+              <div class="fz-res-table-wrap">
+                <table class="custom-table">
+                  <thead>
+                    <tr>
+                      <th style="width:7%">ক্রমিক</th>
+                      <th style="text-align:left">খরচের খাত</th>
+                      <th style="text-align:left">হিসাবের ভিত্তি</th>
+                      <th style="text-align:right">টাকা</th>
+                    </tr>
+                  </thead>
+                  <tbody id="df-tbody"></tbody>
+                  <tfoot id="df-tfoot"></tfoot>
+                </table>
+              </div>
+
+              <div class="fz-warn" style="margin-top:16px;margin-bottom:0">
+                <i class="bi bi-shield-exclamation"></i>
+                <span>এটি একটি <b>আনুমানিক</b> হিসাব। প্রকৃত খরচ দলিলের ধরন, এলাকা,
+                পৃষ্ঠা সংখ্যা ও স্থানীয় নিয়মভেদে কমবেশি হতে পারে। টাকা জমা দেওয়ার আগে
+                <b>সাব-রেজিস্ট্রি অফিসে</b> যাচাই করে নিন।</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>

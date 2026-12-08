@@ -1,0 +1,121 @@
+  <!-- Mobile Nav Drawer -->
+  <div class="nav-drawer" id="nav-drawer">
+    <div class="drawer-header">
+      <div class="brand-logo">
+        <div class="brand-icon" style="width:36px;height:36px;font-size:1.1rem">
+          <i class="bi bi-geo-alt-fill"></i>
+        </div>
+        <div class="brand-text">
+          <h1 style="font-size:1.1rem">Land Info</h1>
+        </div>
+      </div>
+      <button class="btn-icon" id="drawer-close">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div style="background:var(--primary-light);padding:14px;border-radius:12px;margin-bottom:16px">
+        <h4 style="font-size:0.95rem;color:var(--primary);margin-bottom:4px">১০০% ফ্রি ডিজিটাল টুলস</h4>
+        <p style="font-size:0.82rem;color:var(--text-muted)">কোনো অ্যাকাউন্ট বা ফি ছাড়াই সকল সুবিধা ব্যবহার করুন।</p>
+      </div>
+
+      <a href="#" class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('mouza-map')">
+        <i class="bi bi-map-fill text-primary"></i>
+        <span>সারাদেশের মৌজা ম্যাপ</span>
+      </a>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('survey-khatian')">
+        <i class="bi bi-journal-text text-primary"></i>
+        <span>সার্ভে খতিয়ান</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('namjari-khatian')">
+        <i class="bi bi-person-check text-primary"></i>
+        <span>নামজারী খতিয়ান</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('khatian-book')">
+        <i class="bi bi-book text-primary"></i>
+        <span>মৌজা ভিত্তিক খতিয়ান বই</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('dag-book')">
+        <i class="bi bi-list-ol text-primary"></i>
+        <span>মৌজা ভিত্তিক দাগ বই</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('farayeiz')">
+        <i class="bi bi-diagram-3 text-danger"></i>
+        <span>উত্তরাধিকার (মুসলিম)</span>
+      </div>
+      
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('hindu')">
+        <i class="bi bi-diagram-2 text-warning"></i>
+        <span>উত্তরাধিকার (হিন্দু) — দায়ভাগ</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('canvas-measure')">
+        <i class="bi bi-rulers text-success"></i>
+        <span>ক্যানভাস জমি পরিমাপ</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('hissa-calc')">
+        <i class="bi bi-percent text-info"></i>
+        <span>হিস্যা ক্যালকুলেটর</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('khotian-analyzer')">
+        <i class="bi bi-file-earmark-spreadsheet text-warning"></i>
+        <span>খতিয়ান হিস্যা বিশ্লেষণ</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('dolil-fee')">
+        <i class="bi bi-cash-coin text-success"></i>
+        <span>দলিল রেজিস্ট্রেশন খরচ</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('dag-portion')">
+        <i class="bi bi-pin-map text-primary"></i>
+        <span>দাগের মধ্যে অংশ</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('tofasil')">
+        <i class="bi bi-file-earmark-text text-success"></i>
+        <span>তফসিল বন্টন</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('ratio')">
+        <i class="bi bi-pie-chart text-warning"></i>
+        <span>অনুপাত ক্যালকুলেটর</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('land-formula')">
+        <i class="bi bi-book text-info"></i>
+        <span>জমির সকল সূত্র</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('ana-gonda')">
+        <i class="bi bi-calculator text-primary"></i>
+        <span>আনা-গন্ডা কনভার্টার</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('unit-converter')">
+        <i class="bi bi-arrow-repeat text-primary"></i>
+        <span>একক পরিবর্তন</span>
+      </div>
+
+      <div class="drawer-link" onclick="AppController.toggleDrawer(false); AppController.openToolModal('map-overlay')">
+        <i class="bi bi-layers-half text-secondary"></i>
+        <span>প্যান্টোগ্রাফ (ম্যাপ তুলনা)</span>
+      </div>
+
+      <hr style="border-color:var(--border-color);margin:16px 0">
+
+      <div class="drawer-link" id="dark-toggle-drawer">
+        <i class="bi bi-moon-stars dark-toggle-icon"></i>
+        <span>Dark Mode</span>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-overlay" id="drawer-overlay"></div>

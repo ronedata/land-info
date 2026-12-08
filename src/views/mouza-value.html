@@ -1,0 +1,121 @@
+        <!-- VIEW: মৌজা মূল্য তালিকা -->
+        <div id="view-mouza-value" class="tool-view-content" style="display:none">
+
+          <div class="fz-warn" style="margin-bottom:16px">
+            <i class="bi bi-info-circle-fill"></i>
+            <span>এখানে দেখানো হয় <b>সরকারনির্ধারিত সর্বনিম্ন বাজার মূল্যের</b> সরকারি তালিকা
+            (মৌজা রেট), যা দলিল রেজিস্ট্রেশনের সময় ব্যবহৃত হয়। প্রকৃত বাজারদর এর
+            চেয়ে বেশি বা কম হতে পারে। সর্বশেষ তালিকার জন্য
+            <b>সংশ্লিষ্ট সাব-রেজিস্ট্রি অফিসে</b> যাচাই করে নিন।</span>
+          </div>
+
+          <!-- ধাপ ১ — অফিস বাছাই -->
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">১</span>
+              <h3>অফিস ও বছর বাছুন</h3>
+              <button class="fz-btn-sub" style="flex:none;padding:6px 11px;min-height:34px;font-size:0.78rem"
+                      onclick="AppController.resetMouzaValue()">
+                <i class="bi bi-arrow-counterclockwise"></i> রিসেট
+              </button>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-assets">
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-geo-alt"></i> বিভাগ</span></div>
+                  <div class="fz-input-wrap fz-select-wrap">
+                    <select id="mv-division" onchange="AppController.onMouzaDivision()">
+                      <option value="">লোড হচ্ছে…</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-pin-map"></i> জেলা</span></div>
+                  <div class="fz-input-wrap fz-select-wrap">
+                    <select id="mv-district" onchange="AppController.onMouzaDistrict()" disabled>
+                      <option value="">আগে বিভাগ বাছুন</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="fz-field" style="grid-column:1/-1">
+                  <div class="fz-field-label"><span><i class="bi bi-building"></i> সাব-রেজিস্ট্রি অফিস</span></div>
+                  <div class="fz-input-wrap fz-select-wrap">
+                    <select id="mv-office" onchange="AppController.onMouzaOffice()" disabled>
+                      <option value="">আগে জেলা বাছুন</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-calendar3"></i> বছর</span></div>
+                  <div class="fz-input-wrap fz-select-wrap">
+                    <select id="mv-year" onchange="AppController.runMouzaValue()"></select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fz-actions" style="margin-top:14px">
+                <button class="fz-btn-main" id="mv-search-btn" onclick="AppController.runMouzaValue()">
+                  <i class="bi bi-search"></i> মূল্য তালিকা দেখুন
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ধাপ ২ — ফলাফল -->
+          <div class="fz-panel" id="mv-result-panel" style="display:none">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">২</span>
+              <h3>মূল্য তালিকা</h3>
+              <span class="fz-pill" id="mv-source-pill" style="flex:none"></span>
+            </div>
+            <div class="fz-panel-body">
+
+              <div id="mv-status" class="fz-cert-note" style="text-align:left;margin:0 0 12px"></div>
+
+              <div id="mv-found" style="display:none">
+                <div class="fz-stats" id="mv-meta"></div>
+
+                <div class="fz-actions" style="margin-top:14px">
+                  <div class="fz-btn-row">
+                    <button class="fz-btn-sub" onclick="AppController.openMouzaPdf()">
+                      <i class="bi bi-box-arrow-up-right"></i> নতুন ট্যাবে খুলুন
+                    </button>
+                    <button class="fz-btn-sub" onclick="AppController.downloadMouzaPdf()">
+                      <i class="bi bi-download"></i> ডাউনলোড
+                    </button>
+                    <button class="fz-btn-sub" id="mv-full-btn"
+                            onclick="AppController.mouzaNativeViewer()"
+                            title="জুম · ঘোরানো · লেখা খোঁজা · প্রিন্ট — ফাইলটি আনতে একটু সময় লাগবে">
+                      <i class="bi bi-zoom-in"></i> পূর্ণ ভিউয়ার
+                    </button>
+                    <button class="fz-btn-sub" onclick="AppController.copyMouzaConfig()" id="mv-cfg-btn"
+                            title="নিজের Google Drive এ ফাইলটা রাখার জন্য কনফিগ কোড">
+                      <i class="bi bi-clipboard-check"></i> কনফিগ কোড কপি
+                    </button>
+                  </div>
+                </div>
+
+                <!-- PDF ভিউয়ার -->
+                <p class="fz-cert-note" id="mv-view-note"
+                   style="text-align:left;margin:0 0 8px"></p>
+                <div class="mv-viewer" id="mv-viewer-wrap">
+                  <iframe id="mv-frame" title="মৌজা মূল্য তালিকা" loading="lazy"></iframe>
+                </div>
+
+                <p class="fz-cert-note" style="text-align:left;margin-top:10px">
+                  <i class="bi bi-phone"></i> মোবাইলে PDF ঠিকমতো না দেখালে
+                  <b>"নতুন ট্যাবে খুলুন"</b> বোতামটি ব্যবহার করুন।
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="fz-warn" style="margin-top:16px">
+            <i class="bi bi-award-fill"></i>
+            <span>মূল্য তালিকার ফাইলগুলো সংগ্রহ ও প্রকাশ করেছে <b>Land Value</b> —
+              তাদের প্রতি কৃতজ্ঞতা। <b>২০২৫ সালের তালিকা</b> এখন নিজস্ব কপি থেকে
+              দেখানো হয়; অন্য বছরের ফাইল তাদের উৎস থেকে আসে।</span>
+          </div>
+
+        </div>

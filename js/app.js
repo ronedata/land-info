@@ -252,6 +252,26 @@ const AppController = {
     };
   },
 
+  /**
+   * অন্য সাইটের iframe ভেতর থেকে scroll করা যায় না। তাই ফ্রেমটিকে উপরে সরিয়ে
+   * বাড়তি অংশটুকু ঢেকে রাখা হয় (.ext-crop)। eporcha.tech নকশা বদলালে
+   * data-crop এর মাপ আবার নিতে হবে।
+   */
+  cropFrame(frame) {
+    const width = frame.parentElement.clientWidth;
+    if (!width) return;
+    const sizes = frame.dataset.crop.split(',').map(p => p.split(':').map(Number));
+    const fit = sizes.filter(([w]) => w <= width).pop() || sizes[0];
+    const cut = fit[1] - 40;               // একটু কম কাটা — টুল যেন ঢাকা না পড়ে
+    frame.style.marginTop = -cut + 'px';
+    frame.style.height = 'calc(100% + ' + cut + 'px)';
+    if (!this.cropResize) {
+      this.cropResize = () => document.querySelectorAll('iframe[data-crop]')
+        .forEach(f => this.cropFrame(f));
+      window.addEventListener('resize', this.cropResize);
+    }
+  },
+
   openToolModal(toolId) {
     const modal = document.getElementById('app-modal');
     const modalTitle = document.getElementById('modal-title-text');
@@ -265,6 +285,28 @@ const AppController = {
     let targetView = document.getElementById(`view-${toolId}`);
     if (targetView) {
       targetView.style.display = 'block';
+      // বাইরের পাতা (eporcha.tech) কেবল টুল খুললেই লোড হয়
+      const frame = targetView.querySelector('iframe[data-src]');
+      if (frame && !frame.src) {
+        const [page, section] = frame.dataset.src.split('#');
+        /* শুরুতেই #section দিলে পাতা তৈরি হওয়ার আগে লাফ দিয়ে ভুল জায়গায় থামে,
+           তাই আগে পাতা লোড, উচ্চতা থিতু হলে লাফ (পাতা আবার লোড হয় না) */
+        if (section) {
+          frame.addEventListener('load', () => {
+            setTimeout(() => { frame.src = frame.dataset.src; }, 1500);
+          }, { once: true });
+        }
+        frame.src = page;
+      }
+      if (frame && frame.dataset.crop) this.cropFrame(frame);
+    }
+
+    // বাইরের পাতার টুলে মডাল নিজে scroll করে না — কেবল ফ্রেমের ভেতরে scroll
+    const body = document.getElementById('modal-dynamic-body');
+    if (body) {
+      body.classList.toggle('modal-body-ext',
+        !!(targetView && targetView.querySelector('iframe[data-src]')));
+      body.scrollTop = 0;
     }
 
     // কাঠা/বিঘা দেখায় এমন টুলে বর্তমান মাপ জানিয়ে দিই
@@ -386,7 +428,26 @@ const AppController = {
       case 'mouza-map':
         modalTitle.innerText = 'সারাদেশের মৌজা ম্যাপ';
         modalIcon.className = 'bi bi-map text-primary';
-        this.initMouzaMap();
+        break;
+
+      case 'survey-khatian':
+        modalTitle.innerText = 'সার্ভে খতিয়ান';
+        modalIcon.className = 'bi bi-journal-text text-primary';
+        break;
+
+      case 'namjari-khatian':
+        modalTitle.innerText = 'নামজারী খতিয়ান';
+        modalIcon.className = 'bi bi-person-check text-primary';
+        break;
+
+      case 'khatian-book':
+        modalTitle.innerText = 'মৌজা ভিত্তিক খতিয়ান বই';
+        modalIcon.className = 'bi bi-book text-primary';
+        break;
+
+      case 'dag-book':
+        modalTitle.innerText = 'মৌজা ভিত্তিক দাগ বই';
+        modalIcon.className = 'bi bi-list-ol text-primary';
         break;
 
       case 'kmz-export':
@@ -2519,17 +2580,13 @@ const AppController = {
 
   /* ---- ম্যাপ আনা ---- */
 
-  mmPick(kind) {
-    if (kind === 'file' || kind === 'menu') {
-      if (kind === 'menu') {
-        const a = document.getElementById('mm-arch');
-        if (a && a.style.display !== 'none') { a.style.display = 'none'; return; }
-      }
-      if (kind === 'file') { const f = document.getElementById('mm-file'); if (f) f.click(); return; }
-    }
-    const a = document.getElementById('mm-arch');
-    if (a) a.style.display = a.style.display === 'none' ? '' : 'none';
-    if (!this.mm.treeLoaded) this.mmArchInit();
+  /* আর্কাইভ বাছাই আপাতত বন্ধ (প্রক্সির ম্যাপ ফোল্ডার নেই) — কেবল নিজের ফাইল।
+     mmArch* কোড ও #mm-arch প্যানেল রাখা আছে, উৎস ফিরলে বোতাম ফেরালেই হবে। */
+  mmPick() {
+    const f = document.getElementById('mm-file');
+    if (!f) return;
+    f.value = '';        // একই ফাইল আবার বাছলেও যেন onchange হয়
+    f.click();
   },
 
   mmUseImage(r, name, isPdf, pdfScale) {

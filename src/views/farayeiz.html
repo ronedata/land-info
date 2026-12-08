@@ -1,0 +1,502 @@
+        <!-- VIEW: ফরায়েজ — মুসলিম উত্তরাধিকার -->
+        <div id="view-farayeiz" class="tool-view-content" style="display:none">
+          
+          <!-- Navigation Sub-Tabs -->
+          <div style="display:flex;gap:8px;margin-bottom:20px;border-bottom:1px solid var(--border-color);padding-bottom:10px;flex-wrap:wrap">
+            <button class="btn-primary active" id="subtab-btn-calculator" onclick="AppController.switchInheritanceSubTab('calculator')">ক্যালকুলেটর</button>
+            <button class="btn-secondary" id="subtab-btn-bonton" onclick="AppController.switchInheritanceSubTab('bonton')">বন্টন পদ্ধতি</button>
+            <button class="btn-secondary" id="subtab-btn-bistarito" onclick="AppController.switchInheritanceSubTab('bistarito')">বিস্তারিত</button>
+            <button class="btn-secondary" id="subtab-btn-faq" onclick="AppController.switchInheritanceSubTab('faq')">FAQ</button>
+          </div>
+
+          <!-- SUB-VIEW 1: CALCULATOR — uttoradhikar.gov.bd এর আদলে, মোবাইল ফার্স্ট -->
+          <div id="subtab-view-calculator">
+
+            <!-- ধাপ নির্দেশক -->
+            <div class="fz-stepper" id="fz-stepper">
+              <div class="fz-step active" id="fz-step-1">
+                <span class="fz-step-num">১</span> উত্তরাধিকারী
+              </div>
+              <i class="bi bi-chevron-right fz-step-sep"></i>
+              <div class="fz-step" id="fz-step-2">
+                <span class="fz-step-num">২</span> সম্পদের বিবরণ
+              </div>
+              <i class="bi bi-chevron-right fz-step-sep"></i>
+              <div class="fz-step" id="fz-step-3">
+                <span class="fz-step-num">৩</span> ফলাফল
+              </div>
+            </div>
+
+            <div class="fz-layout">
+
+              <!-- ধাপ ১ — উত্তরাধিকারীর তালিকা -->
+              <div class="fz-panel">
+                <div class="fz-panel-head">
+                  <span class="fz-badge-num">১</span>
+                  <h3>উত্তরাধিকারীর তালিকা (মুসলিম)</h3>
+                  <button class="fz-btn-sub" style="flex:none;padding:6px 11px;min-height:34px;font-size:0.78rem"
+                          onclick="AppController.resetInheritanceForm()" title="সব মুছুন">
+                    <i class="bi bi-arrow-counterclockwise"></i> রিসেট
+                  </button>
+                </div>
+
+                <!-- নির্বাচিতদের সারসংক্ষেপ -->
+                <div class="fz-selected-bar" id="fz-selected-bar">
+                  <span class="fz-selected-empty">এখনো কোনো উত্তরাধিকারী নির্বাচন করা হয়নি</span>
+                </div>
+
+                <div class="fz-panel-body">
+                  <div class="fz-search-wrap">
+                    <i class="bi bi-search"></i>
+                    <input type="text" class="fz-search" id="fz-heir-search"
+                           placeholder="উত্তরাধিকারী খুঁজুন (যেমন: পুত্র, স্ত্রী, চাচা)..."
+                           oninput="AppController.filterHeirs(this.value)">
+                  </div>
+
+                  <!-- সব উত্তরাধিকারী এখানে render হয় -->
+                  <div id="heir-container-wrapper"></div>
+                </div>
+              </div>
+
+              <!-- ধাপ ২ — সম্পদের বিবরণ -->
+              <div class="fz-panel">
+                <div class="fz-panel-head">
+                  <span class="fz-badge-num">২</span>
+                  <h3>সম্পদের বিবরণ</h3>
+                </div>
+
+                <div class="fz-panel-body">
+                  <div class="fz-assets">
+
+                    <div class="fz-asset" style="grid-column:1/-1">
+                      <div class="fz-asset-label">
+                        <span><i class="bi bi-map-fill"></i> জমি</span>
+                        <div class="fz-unit-toggle">
+                          <button class="fz-unit-btn active" id="inh-unit-dec"
+                                  onclick="AppController.setInheritanceUnit('decimal')">শতাংশ</button>
+                          <button class="fz-unit-btn" id="inh-unit-acr"
+                                  onclick="AppController.setInheritanceUnit('acre')">একর</button>
+                        </div>
+                      </div>
+                      <div class="fz-asset-input-wrap">
+                        <input type="text" id="inh-land-input" value="০" placeholder="০" inputmode="decimal">
+                        <span class="fz-unit-suffix" id="inh-land-unit-label">শতাংশ</span>
+                      </div>
+                    </div>
+
+                    <div class="fz-asset">
+                      <div class="fz-asset-label"><span><i class="bi bi-gem"></i> স্বর্ণ</span></div>
+                      <div class="fz-asset-input-wrap">
+                        <input type="text" id="inh-gold-input" value="০" placeholder="০" inputmode="decimal">
+                        <span class="fz-unit-suffix">ভরি</span>
+                      </div>
+                    </div>
+
+                    <div class="fz-asset">
+                      <div class="fz-asset-label"><span><i class="bi bi-circle-half"></i> রৌপ্য</span></div>
+                      <div class="fz-asset-input-wrap">
+                        <input type="text" id="inh-silver-input" value="০" placeholder="০" inputmode="decimal">
+                        <span class="fz-unit-suffix">ভরি</span>
+                      </div>
+                    </div>
+
+                    <div class="fz-asset" style="grid-column:1/-1">
+                      <div class="fz-asset-label"><span><i class="bi bi-cash-stack"></i> নগদ মুদ্রা</span></div>
+                      <div class="fz-asset-input-wrap">
+                        <input type="text" id="inh-cash-input" value="০" placeholder="০" inputmode="decimal">
+                        <span class="fz-unit-suffix">টাকা</span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <!-- বণ্টনের আগে বাদ যাবে — দাফন-কাফন · ঋণ · ওসিয়ত -->
+                  <div class="fz-acc" id="inh-deduct-acc" style="margin-top:14px">
+                    <button type="button" class="fz-acc-head"
+                            onclick="AppController.toggleAccordionEl('inh-deduct-acc')">
+                      <span class="fz-acc-pill zero" id="inh-deduct-pill">০</span>
+                      <span class="fz-acc-title">দাফন-কাফন, ঋণ ও ওসিয়ত (থাকলে দিন)</span>
+                      <i class="bi bi-chevron-down fz-acc-chev"></i>
+                    </button>
+                    <div class="fz-acc-body">
+                      <div class="fz-warn" style="margin-bottom:12px">
+                        <i class="bi bi-info-circle-fill"></i>
+                        <span>শরিয়াহ অনুযায়ী ওয়ারিশদের মাঝে বণ্টনের <b>আগে</b> ক্রমান্বয়ে বাদ যায় —
+                        ১) দাফন-কাফনের খরচ, ২) ঋণ পরিশোধ, ৩) ওসিয়ত।
+                        <b>ওসিয়ত ঋণ শোধের পর অবশিষ্ট সম্পত্তির ১/৩ এর বেশি হতে পারে না</b>
+                        (বেশি লিখলে নিজে থেকেই ১/৩ এ নেমে আসবে)।</span>
+                      </div>
+                      <div id="inh-deduct-rows"></div>
+                    </div>
+                  </div>
+
+                  <div class="fz-actions">
+                    <button class="fz-btn-main" onclick="AppController.calculateDistribution()">
+                      <i class="bi bi-calculator-fill"></i> ফলাফল দেখুন
+                    </button>
+                    <div class="fz-btn-row">
+                      <button class="fz-btn-sub" onclick="AppController.toggleNameInputs()">
+                        <i class="bi bi-person-lines-fill"></i> নামসহ প্রিন্ট
+                      </button>
+                      <button class="fz-btn-sub" onclick="AppController.resetInheritanceForm()">
+                        <i class="bi bi-arrow-counterclockwise"></i> রিসেট
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- ধাপ ৩ — ফলাফল -->
+            <div class="fz-result" id="result-section" style="display:none">
+              <div class="fz-panel">
+                <div class="fz-panel-head">
+                  <span class="fz-badge-num">৩</span>
+                  <h3>বন্টনের ফলাফল</h3>
+                  <button class="fz-btn-sub" style="flex:none;padding:6px 12px;min-height:34px;font-size:0.78rem"
+                          onclick="AppController.initPrint(false)">
+                    <i class="bi bi-printer"></i> সনদ প্রিন্ট
+                  </button>
+                </div>
+
+                <div class="fz-panel-body">
+
+                  <!-- মোট ১০০% না হলে সতর্কবার্তা (LIMIT-1) -->
+                  <div class="fz-warn" id="fz-warn-box" style="display:none">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <span id="fz-warn-text"></span>
+                  </div>
+
+                  <!-- দাফন-কাফন / ঋণ / ওসিয়ত বাদ গেলে তার হিসাব -->
+                  <div id="res-deduction-box" style="display:none;margin-bottom:14px"></div>
+
+                  <!-- মৃত ব্যক্তির নাম -->
+                  <div id="deceased-name-row" style="display:none;margin-bottom:14px">
+                    <div class="fz-asset">
+                      <div class="fz-asset-label"><span><i class="bi bi-person-fill"></i> মৃত ব্যক্তির নাম</span></div>
+                      <div class="fz-asset-input-wrap">
+                        <input type="text" id="deceased-name-input" placeholder="উদাহরণ: মরহুম আব্দুল করিম">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- মোবাইল: কার্ড ভিউ -->
+                  <div class="fz-res-cards" id="fz-res-cards"></div>
+
+                  <!-- ডেস্কটপ: টেবিল ভিউ -->
+                  <div class="fz-res-table-wrap">
+                    <table class="custom-table">
+                      <thead id="res-thead"></thead>
+                      <tbody id="res-tbody"></tbody>
+                    </table>
+                  </div>
+
+                  <label class="fz-opt-row" for="chkShowFraction">
+                    <input type="checkbox" id="chkShowFraction" onchange="AppController.renderResultsFromState()">
+                    ভগ্নাংশ ও শতাংশ (%) দেখুন
+                  </label>
+
+                  <label class="fz-opt-row" for="chkSixDigits">
+                    <input type="checkbox" id="chkSixDigits" onchange="AppController.renderResultsFromState()">
+                    জমির ক্ষেত্রে দশমিকের পর ৬ ডিজিট দেখুন
+                  </label>
+
+                  <div class="fz-chart-box">
+                    <h4>গ্রাফিক্যাল ভিউ</h4>
+                    <div style="width:100%;max-width:230px;margin:0 auto">
+                      <canvas id="res-chart"></canvas>
+                    </div>
+                  </div>
+
+                  <div class="fz-steps-box">
+                    <h4><i class="bi bi-list-ol"></i> হিসাবের ধাপ সমূহ</h4>
+                    <ol id="res-steps"></ol>
+                  </div>
+
+                  <div class="fz-warn" style="margin-top:16px;margin-bottom:0">
+                    <i class="bi bi-shield-exclamation"></i>
+                    <span>জটিল হিসাব নিয়ে সন্দেহ বা মতবিরোধ থাকলে অভিজ্ঞ আইনজীবীর মাধ্যমে চূড়ান্ত করুন। এই ফলাফলের আইনগত দায় কর্তৃপক্ষ নেবে না।</span>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <!-- মোবাইলে স্টিকি অ্যাকশন বার -->
+            <div class="fz-sticky">
+              <div class="fz-sticky-info">
+                <b id="fz-sticky-count">০</b> জন উত্তরাধিকারী নির্বাচিত
+              </div>
+              <button class="fz-btn-main" onclick="AppController.calculateDistribution()">
+                <i class="bi bi-calculator-fill"></i> ফলাফল
+              </button>
+            </div>
+
+          </div>
+
+          <!-- SUB-VIEW 2: BONTON -->
+          <div id="subtab-view-bonton" style="display:none;line-height:1.7;color:var(--text-main)">
+            <h3 style="font-size:1.2rem;font-weight:700;color:var(--primary);margin-bottom:12px">উত্তরাধিকার আইন ও ফারায়েজ বন্টন পদ্ধতি</h3>
+            <p><strong>মুসলিম উত্তরাধিকার আইন</strong> বা <strong>ফারায়েজ</strong> হলো ইসলামি শরীয়ত মোতাবেক মৃত ব্যক্তির ত্যাজ্য সম্পত্তি তার জীবিত ওয়ারিশদের মধ্যে সুনির্দিষ্ট অংশে বন্টন করার বিধান। বাংলাদেশে মুসলিম পারিবারিক আইন (১৯৬১) এবং পবিত্র কুরআনের সূরা নিসার নির্দেশনার আলোকে এই সম্পত্তি বন্টন করা হয়। আমাদের এই <strong>উত্তরাধিকার ক্যালকুলেটর</strong> ব্যবহার করে আপনি সহজেই জমির হিস্যা এবং সম্পদের সঠিক ভাগ বের করতে পারবেন।</p>
+
+            <h4 style="font-size:1rem;font-weight:700;margin:16px 0 8px 0">ফারায়েজ এর প্রাথমিক শর্তাবলী:</h4>
+            <ul style="padding-left:20px">
+              <li>১. কাফন ও দাফনের খরচ মেটানো।</li>
+              <li>২. মৃত ব্যক্তির কোনো ঋণ থাকলে তা পরিশোধ করা।</li>
+              <li>৩. কোনো ওসিয়ত করে গেলে তা (সম্পত্তির এক-তৃতীয়াংশের মধ্যে) পূরণ করা।</li>
+            </ul>
+
+            <h4 style="font-size:1rem;font-weight:700;margin:16px 0 8px 0">উত্তরাধিকারীদের শ্রেণীবিভাগ (হানাফি মাযহাব):</h4>
+            <div class="grid-3" style="margin-top:10px">
+              <div style="background:var(--bg-input);padding:14px;border-radius:8px">
+                <strong style="color:var(--primary)">১. যাবিল ফুরুজ (Sharers)</strong>
+                <p style="font-size:0.85rem;margin-top:4px">যাদের অংশ পবিত্র কুরআনে নির্দিষ্ট করে দেওয়া আছে (যেমন: পিতা, মাতা, স্বামী, স্ত্রী, কন্যা, বোন)।</p>
+              </div>
+              <div style="background:var(--bg-input);padding:14px;border-radius:8px">
+                <strong style="color:var(--secondary)">২. আসাবা (Residuaries)</strong>
+                <p style="font-size:0.85rem;margin-top:4px">নির্দিষ্ট অংশীদারদের অংশ দেওয়ার পর অবশিষ্ট সম্পত্তির যারা মালিক হন (যেমন: পুত্র, ভাই, চাচা)।</p>
+              </div>
+              <div style="background:var(--bg-input);padding:14px;border-radius:8px">
+                <strong style="color:var(--accent)">৩. যাবিল আরহাম (Distant Kindred)</strong>
+                <p style="font-size:0.85rem;margin-top:4px">উপরের দুই শ্রেণীর কেউ না থাকলে যারা সম্পত্তি পান (যেমন: বোনের সন্তান, ফুফু, খালা)।</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-VIEW 3: বিস্তারিত — পূর্ণ সারণি -->
+          <div id="subtab-view-bistarito" style="display:none;line-height:1.7">
+            <h3 style="font-size:1.2rem;font-weight:700;color:var(--primary);margin-bottom:12px">উত্তরাধিকার বন্টনের বিস্তারিত নিয়মাবলী (যাবিল ফুরুজ ও আসাবা)</h3>
+            <p style="margin-bottom:16px">পবিত্র কুরআন শরীফে ১২ জন নির্দিষ্ট অংশীদারের (যাবিল ফুরুজ) অংশ নির্ধারণ করে দেওয়া আছে। এদের মধ্যে ৪ জন পুরুষ এবং ৮ জন নারী। নিচে তাদের নির্ধারিত অংশের বিস্তারিত টেবিল দেওয়া হলো:</p>
+
+            <!-- Male Sharers Table (4 Males) -->
+            <h4 style="font-size:1.05rem;font-weight:700;color:var(--primary);margin:16px 0 8px 0">পুরুষ অংশীদারগণ (৪ জন)</h4>
+            <div style="overflow-x:auto;margin-bottom:20px">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th style="width:25%">অংশীদার</th>
+                    <th style="width:25%">নির্ধারিত অংশ</th>
+                    <th style="width:50%">প্রাপ্তির শর্তসমূহ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td rowspan="2"><strong>১. স্বামী</strong></td>
+                    <td style="color:var(--primary);font-weight:700">১/৪ অংশ</td>
+                    <td>মৃত স্ত্রীর যদি কোনো সন্তান বা পুত্রের সন্তান জীবিত থাকে।</td>
+                  </tr>
+                  <tr>
+                    <td style="color:var(--primary);font-weight:700">১/২ অংশ</td>
+                    <td>মৃত স্ত্রীর যদি কোনো সন্তান বা পুত্রের সন্তান না থাকে।</td>
+                  </tr>
+
+                  <tr>
+                    <td rowspan="3"><strong>২. পিতা</strong></td>
+                    <td style="color:var(--primary);font-weight:700">১/৬ অংশ</td>
+                    <td>মৃত ব্যক্তির পুত্র বা পুত্রের পুত্র থাকলে।</td>
+                  </tr>
+                  <tr>
+                    <td style="color:var(--primary);font-weight:700">১/৬ + অবশিষ্ট (আসাবা)</td>
+                    <td>মৃত ব্যক্তির শুধুমাত্র কন্যা বা পুত্রের কন্যা থাকলে (পুত্র না থাকলে)।</td>
+                  </tr>
+                  <tr>
+                    <td style="color:var(--primary);font-weight:700">সম্পূর্ণ অবশিষ্ট (আসাবা)</td>
+                    <td>মৃত ব্যক্তির কোনো সন্তান বা অধস্তন বংশধর না থাকলে।</td>
+                  </tr>
+
+                  <tr>
+                    <td rowspan="3"><strong>৩. দাদা</strong></td>
+                    <td style="color:var(--primary);font-weight:700">১/৬ অংশ</td>
+                    <td>সন্তান বা পুত্রের সন্তান থাকলে (তবে পিতা জীবিত থাকলে দাদা বঞ্চিত হবেন)।</td>
+                  </tr>
+                  <tr>
+                    <td style="color:var(--primary);font-weight:700">১/৬ + অবশিষ্ট (আসাবা)</td>
+                    <td>শুধুমাত্র কন্যা বা পুত্রের কন্যা থাকলে।</td>
+                  </tr>
+                  <tr>
+                    <td style="color:var(--primary);font-weight:700">সম্পূর্ণ অবশিষ্ট (আসাবা)</td>
+                    <td>কোনো সন্তান না থাকলে। (পিতা থাকলে দাদা সর্বদা বঞ্চিত হন)।</td>
+                  </tr>
+
+                  <tr>
+                    <td rowspan="2"><strong>৪. বৈপিত্রেয় ভাই</strong></td>
+                    <td style="color:var(--primary);font-weight:700">১/৬ অংশ</td>
+                    <td>শুধুমাত্র একজন ভাই থাকলে (সন্তান বা পিতা/দাদা না থাকলে)।</td>
+                  </tr>
+                  <tr>
+                    <td style="color:var(--primary);font-weight:700">১/৩ অংশ</td>
+                    <td>একাধিক ভাই/বোন থাকলে তারা সমহারে বন্টন করে নিবে।</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Female Sharers Table (8 Females) -->
+            <h4 style="font-size:1.05rem;font-weight:700;color:var(--primary);margin:24px 0 8px 0">নারী অংশীদারগণ (৮ জন)</h4>
+            <div style="overflow-x:auto;margin-bottom:20px">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th style="width:25%">অংশীদার</th>
+                    <th style="width:25%">নির্ধারিত অংশ</th>
+                    <th style="width:50%">প্রাপ্তির শর্তসমূহ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td rowspan="2"><strong>১. স্ত্রী</strong></td>
+                    <td style="color:var(--primary);font-weight:700">১/৮ অংশ</td>
+                    <td>মৃত স্বামীর সন্তান বা পুত্রের সন্তান থাকলে। (একাধিক স্ত্রী থাকলে সমহারে বন্টন)।</td>
+                  </tr>
+                  <tr>
+                    <td style="color:var(--primary);font-weight:700">১/৪ অংশ</td>
+                    <td>মৃত স্বামীর কোনো সন্তান বা অধস্তন বংশধর না থাকলে।</td>
+                  </tr>
+
+                  <tr>
+                    <td rowspan="3"><strong>২. কন্যা</strong></td>
+                    <td style="color:var(--primary);font-weight:700">১/২ অংশ</td>
+                    <td>শুধুমাত্র একজন কন্যা থাকলে এবং কোনো পুত্র না থাকলে।</td>
+                  </tr>
+                  <tr>
+                    <td style="color:var(--primary);font-weight:700">২/৩ অংশ</td>
+                    <td>একাধিক কন্যা থাকলে এবং কোনো পুত্র না থাকলে।</td>
+                  </tr>
+                  <tr>
+                    <td style="color:var(--primary);font-weight:700">আসাবা (২:১)</td>
+                    <td>পুত্র জীবিত থাকলে কন্যারা পুত্রের অর্ধেক (২:১) হারে অংশ পাবে।</td>
+                  </tr>
+
+                  <tr>
+                    <td rowspan="3"><strong>৩. মাতা</strong></td>
+                    <td style="color:var(--primary);font-weight:700">১/৬ অংশ</td>
+                    <td>মৃত ব্যক্তির সন্তান থাকলে অথবা দুই বা ততোধিক ভাই-বোন থাকলে।</td>
+                  </tr>
+                  <tr>
+                    <td style="color:var(--primary);font-weight:700">১/৩ অংশ</td>
+                    <td>সন্তান না থাকলে এবং ভাই-বোন ১ জনের বেশি না থাকলে।</td>
+                  </tr>
+                  <tr>
+                    <td style="color:var(--primary);font-weight:700">১/৩ (উমারিয়্যাত)</td>
+                    <td>স্বামী/স্ত্রী এবং পিতা থাকলে স্বামী/স্ত্রীর অংশ দেওয়ার পর বাকি সম্পত্তির ১/৩ অংশ।</td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>৪. দাদী / নানী</strong></td>
+                    <td style="color:var(--primary);font-weight:700">১/৬ অংশ</td>
+                    <td>মাতা জীবিত না থাকলে দাদী বা নানী এই অংশ পাবেন।</td>
+                  </tr>
+
+                  <tr>
+                    <td rowspan="3"><strong>৫. আপন বোন</strong></td>
+                    <td style="color:var(--primary);font-weight:700">১/২ অংশ</td>
+                    <td>একজন বোন থাকলে (সন্তান, পিতা বা আপন ভাই না থাকলে)।</td>
+                  </tr>
+                  <tr>
+                    <td style="color:var(--primary);font-weight:700">২/৩ অংশ</td>
+                    <td>একাধিক বোন থাকলে (উপরোক্ত শর্তে)।</td>
+                  </tr>
+                  <tr>
+                    <td style="color:var(--primary);font-weight:700">আসাবা</td>
+                    <td>আপন ভাই থাকলে (২:১ অনুপাতে) অথবা কন্যা থাকলে অবশিষ্টভোগী হিসেবে।</td>
+                  </tr>
+
+                  <tr>
+                    <td rowspan="4"><strong>৬. বৈমাত্রেয় বোন</strong></td>
+                    <td style="color:var(--primary);font-weight:700">১/২ অংশ</td>
+                    <td>একজন থাকলে (আপন ভাই-বোন, সন্তান বা পিতা না থাকলে)।</td>
+                  </tr>
+                  <tr>
+                    <td style="color:var(--primary);font-weight:700">২/৩ অংশ</td>
+                    <td>একাধিক থাকলে (উপরোক্ত শর্তে)।</td>
+                  </tr>
+                  <tr>
+                    <td style="color:var(--primary);font-weight:700">১/৬ অংশ</td>
+                    <td>একজন আপন বোন থাকলে (২/৩ অংশ পূরণ করার জন্য)।</td>
+                  </tr>
+                  <tr>
+                    <td style="color:var(--primary);font-weight:700">আসাবা</td>
+                    <td>বৈমাত্রেয় ভাই থাকলে (২:১ অনুপাতে) অথবা কন্যা থাকলে অবশিষ্টভোগী হিসেবে।</td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>৭. পুত্রের কন্যা</strong></td>
+                    <td colspan="2">কন্যার মতোই ১/২ বা ২/৩ পায়। তবে একজন আপন কন্যা থাকলে সে ১/৬ অংশ পায়। পুত্রের পুত্র থাকলে আসাবা হিসেবে অংশ নেয়।</td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>৮. বৈপিত্রেয় বোন</strong></td>
+                    <td colspan="2">বৈপিত্রেয় ভাইয়ের মতোই (১ জন হলে ১/৬, একাধিক হলে ১/৩ সমহারে)।</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Asaba Section (4 Categories) -->
+            <h4 style="font-size:1.05rem;font-weight:700;color:var(--primary);margin:24px 0 8px 0">আসাবা (অবশিষ্টভোগী) এর নিয়মাবলী</h4>
+            <p style="margin-bottom:12px">যাবিল ফুরুজদের নির্দিষ্ট অংশ দেওয়ার পর সম্পত্তির যে অংশটুকু অবশিষ্ট থাকে, তা আসাবাগণ লাভ করেন। আসাবাদের প্রধান ৪টি শ্রেণী রয়েছে (ক্রমানুসারে অগ্রাধিকারপ্রাপ্ত):</p>
+
+            <div class="grid-2" style="margin-bottom:16px">
+              <div style="background:var(--bg-input);padding:14px;border-radius:8px">
+                <strong style="color:var(--primary)">শ্রেণী ১: মৃত ব্যক্তির অধস্তন পুরুষ</strong>
+                <ul style="padding-left:20px;font-size:0.88rem;margin-top:6px">
+                  <li>পুত্র</li>
+                  <li>কন্যা (পুত্রের সাথে)</li>
+                  <li>পুত্রের পুত্র, পুত্রের কন্যা ইত্যাদি।</li>
+                </ul>
+              </div>
+
+              <div style="background:var(--bg-input);padding:14px;border-radius:8px">
+                <strong style="color:var(--primary)">শ্রেণী ২: মৃত ব্যক্তির ঊর্ধ্বতন পুরুষ</strong>
+                <ul style="padding-left:20px;font-size:0.88rem;margin-top:6px">
+                  <li>পিতা</li>
+                  <li>দাদা (পিতার পিতা)</li>
+                </ul>
+              </div>
+
+              <div style="background:var(--bg-input);padding:14px;border-radius:8px">
+                <strong style="color:var(--primary)">শ্রেণী ৩: পিতার অধস্তন পুরুষ</strong>
+                <ul style="padding-left:20px;font-size:0.88rem;margin-top:6px">
+                  <li>আপন ভাই, আপন বোন</li>
+                  <li>সৎ ভাই/বোন (বৈমাত্রেয়)</li>
+                  <li>ভাইয়ের পুত্র, সৎ ভাইয়ের পুত্র ইত্যাদি।</li>
+                </ul>
+              </div>
+
+              <div style="background:var(--bg-input);padding:14px;border-radius:8px">
+                <strong style="color:var(--primary)">শ্রেণী ৪: দাদার অধস্তন পুরুষ</strong>
+                <ul style="padding-left:20px;font-size:0.88rem;margin-top:6px">
+                  <li>আপন চাচা</li>
+                  <li>সৎ চাচা (বৈমাত্রেয়)</li>
+                  <li>চাচাতো ভাই এবং তাদের পুরুষ বংশধর।</li>
+                </ul>
+              </div>
+            </div>
+
+            <p style="font-size:0.88rem;background:var(--primary-light);color:var(--primary);padding:12px;border-radius:8px;border-left:4px solid var(--primary)">
+              <strong>বি.দ্র.</strong> শ্রেণী ১ এর কেউ থাকলে শ্রেণী ২, ৩ ও ৪ এর সবাই আসাবা হিসেবে বঞ্চিত হবে। একইভাবে শ্রেণী ২ থাকলে শ্রেণী ৩ ও ৪ বঞ্চিত হবে। একই শ্রেণীতে পুরুষ ও নারী একত্রে থাকলে <strong>২:১ অনুপাতে</strong> সম্পত্তি বন্টন হবে।
+            </p>
+          </div>
+
+          <!-- SUB-VIEW 4: FAQ -->
+          <div id="subtab-view-faq" style="display:none;line-height:1.7">
+            <h3 style="font-size:1.2rem;font-weight:700;color:var(--primary);margin-bottom:12px">উত্তরাধিকার বন্টনের বাস্তব উদাহরণ ও সচরাচর জিজ্ঞাসা (FAQ)</h3>
+            
+            <div style="margin-bottom:14px;background:var(--bg-input);padding:14px;border-radius:8px">
+              <strong>১. ওয়ারিশ যদি আপন ভাই, বোন এবং কন্যা হয়, তবে বন্টন কেমন হবে?</strong>
+              <p style="font-size:0.88rem;margin-top:4px">সমাধান: কন্যা তার নির্ধারিত অংশ পাবে এবং ভাই-বোন অবশিষ্টভোগী (আসাবা) হিসেবে সম্পত্তি পাবে। (কন্যা: ১/২ অংশ, আপন ভাই: ১/৩ অংশ, আপন বোন: ১/৬ অংশ)।</p>
+            </div>
+
+            <div style="margin-bottom:14px;background:var(--bg-input);padding:14px;border-radius:8px">
+              <strong>২. ওয়ারিশ যদি পুত্র, কন্যা এবং বোন হয়, তবে বন্টন কেমন হবে?</strong>
+              <p style="font-size:0.88rem;margin-top:4px">সমাধান: পুত্রের উপস্থিতির কারণে বোন সম্পূর্ণ বঞ্চিত হবে (হাজব)। পুত্র ও কন্যা ২:১ অনুপাতে পাবে (পুত্র: ২/৩ অংশ, কন্যা: ১/৩ অংশ)।</p>
+            </div>
+
+            <div style="margin-bottom:14px;background:var(--bg-input);padding:14px;border-radius:8px">
+              <strong>৩. ওয়ারিশ যদি পিতা, দাদা, মাতা, দাদী, কন্যা ও পুত্রের কন্যা হয়?</strong>
+              <p style="font-size:0.88rem;margin-top:4px">সমাধান: পিতা থাকলে দাদা বঞ্চিত এবং মাতা থাকলে দাদী বঞ্চিত হবেন। (কন্যা: ১/২, পুত্রের কন্যা: ১/৬, মাতা: ১/৬, পিতা: ১/৬ + অবশিষ্ট)।</p>
+            </div>
+          </div>
+
+        </div>

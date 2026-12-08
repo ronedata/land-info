@@ -1,0 +1,87 @@
+        <!-- VIEW 3: Khotian Owner Analyzer -->
+        <div id="view-khotian-analyzer" class="tool-view-content" style="display:none">
+
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">১</span>
+              <h3>খতিয়ানের মোট জমি</h3>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-field">
+                <div class="fz-field-label"><span><i class="bi bi-file-earmark-text"></i> মোট জমি</span></div>
+                <div class="fz-input-wrap">
+                  <input type="number" id="khotian-total-land" value="100" inputmode="decimal" oninput="AppController.runKhotianCalc()">
+                  <span class="fz-unit-suffix">শতক</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">২</span>
+              <h3>মালিকদের হিস্যা তালিকা</h3>
+              <button class="fz-btn-add" id="khotian-add-row-btn">
+                <i class="bi bi-plus-lg"></i> মালিক যোগ
+              </button>
+            </div>
+            <div class="fz-panel-body">
+
+              <!-- হিস্যার ধরন — হিস্যা ক্যালকুলেটরের মতোই ৪ রকম -->
+              <div style="margin-bottom:6px;font-size:0.86rem;font-weight:600">হিস্যার ধরন</div>
+              <div class="fz-seg" id="khotian-type-seg" style="margin-bottom:14px">
+                <button type="button" class="fz-seg-btn active" data-kht="decimal"
+                        onclick="AppController.setKhotianType('decimal')">দশমিক</button>
+                <button type="button" class="fz-seg-btn" data-kht="anagonda"
+                        onclick="AppController.setKhotianType('anagonda')">আনা-গন্ডা</button>
+                <button type="button" class="fz-seg-btn" data-kht="percent"
+                        onclick="AppController.setKhotianType('percent')">শতকরা (%)</button>
+                <button type="button" class="fz-seg-btn" data-kht="fraction"
+                        onclick="AppController.setKhotianType('fraction')">ভগ্নাংশ</button>
+              </div>
+
+              <!-- প্রতিটি মালিক একটি কার্ড — মোবাইল ও ডেস্কটপ দুটোতেই -->
+              <div class="fz-rows" id="khotian-rows-tbody"></div>
+            </div>
+          </div>
+
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">৩</span>
+              <h3>মালিকানা হিসাব বিবরণী</h3>
+              <span class="fz-pill ok" id="khotian-sum-badge">১৬ আনা (১০০%)</span>
+              <button class="fz-btn-sub" style="flex:none;padding:6px 12px;min-height:34px;font-size:0.78rem"
+                      onclick="AppController.printKhotian()">
+                <i class="bi bi-printer"></i> প্রিন্ট
+              </button>
+            </div>
+            <div class="fz-panel-body">
+
+              <!-- মোবাইল: কার্ড -->
+              <div class="fz-katha-note"></div>
+
+              <!-- কোন কলাম দেখাবে — টিক দিলে ঐ কলাম টেবিলে যোগ হবে -->
+              <div class="fz-col-toggles">
+                <span class="fz-col-title"><i class="bi bi-layout-three-columns"></i> কলাম দেখান</span>
+                <label><input type="checkbox" id="kh-col-ana" checked onchange="AppController.runKhotianCalc()"> হিস্যা (আনা-গন্ডা)</label>
+                <label><input type="checkbox" id="kh-col-frac" checked onchange="AppController.runKhotianCalc()"> ভগ্নাংশ</label>
+                <label><input type="checkbox" id="kh-col-pct" checked onchange="AppController.runKhotianCalc()"> অংশ (%)</label>
+                <label><input type="checkbox" id="kh-col-katha" checked onchange="AppController.runKhotianCalc()"> জমি (কাঠা)</label>
+                <label><input type="checkbox" id="kh-col-sqft" checked onchange="AppController.runKhotianCalc()"> বর্গফুট</label>
+              </div>
+
+              <div class="fz-res-cards" id="khotian-res-cards"></div>
+
+              <!-- ডেস্কটপ: টেবিল -->
+              <div class="fz-res-table-wrap">
+                <table class="custom-table">
+                  <thead id="khotian-res-thead"></thead>
+                  <tbody id="khotian-res-tbody"></tbody>
+                  <tfoot id="khotian-res-tfoot"></tfoot>
+                </table>
+              </div>
+
+            </div>
+          </div>
+
+        </div>

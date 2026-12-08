@@ -1,0 +1,159 @@
+        <!-- VIEW: Hissa Calculator -->
+        <div id="view-hissa-calc" class="tool-view-content" style="display:none">
+
+          <!-- ধাপ ১ — মোট জমি -->
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">১</span>
+              <h3>মোট জমির পরিমাণ</h3>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-assets">
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-map-fill"></i> পরিমাণ</span></div>
+                  <div class="fz-input-wrap">
+                    <input type="number" id="hc-total-land" value="100" inputmode="decimal" oninput="AppController.runHissaCalc()">
+                  </div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-rulers"></i> একক</span></div>
+                  <div class="fz-input-wrap fz-select-wrap">
+                    <select id="hc-total-unit" onchange="AppController.runHissaCalc()">
+                      <option value="satak">শতক / ডেসিমেল</option>
+                      <option value="katha">কাঠা</option>
+                      <option value="bigha">বিঘা</option>
+                      <option value="acre">একর</option>
+                      <option value="sqft">বর্গফুট</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ধাপ ২ — হিস্যার ধরন -->
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">২</span>
+              <h3>হিস্যার ধরন ও পরিমাণ</h3>
+            </div>
+            <div class="fz-panel-body">
+
+              <div class="fz-seg" style="margin-bottom:14px">
+                <button type="button" class="fz-seg-btn active" data-hc="decimal" onclick="AppController.setHissaType('decimal')">দশমিক</button>
+                <button type="button" class="fz-seg-btn" data-hc="anagonda" onclick="AppController.setHissaType('anagonda')">আনা-গন্ডা</button>
+                <button type="button" class="fz-seg-btn" data-hc="percent" onclick="AppController.setHissaType('percent')">শতকরা (%)</button>
+                <button type="button" class="fz-seg-btn" data-hc="fraction" onclick="AppController.setHissaType('fraction')">ভগ্নাংশ</button>
+              </div>
+              <input type="hidden" id="hc-hissa-type" value="decimal">
+
+              <!-- আনা-গন্ডা -->
+              <div id="hc-panel-anagonda" class="fz-ag-grid" style="display:none">
+                <div class="fz-dead-field">
+                  <label>আনা (০–১৬)</label>
+                  <div class="fz-mini-counter">
+                    <button type="button" onclick="AppController.stepField('hc-ana',-1,0,16)">&minus;</button>
+                    <input type="number" id="hc-ana" value="4" min="0" max="16" inputmode="numeric" oninput="AppController.runHissaCalc()">
+                    <button type="button" onclick="AppController.stepField('hc-ana',1,0,16)">+</button>
+                  </div>
+                </div>
+                <div class="fz-dead-field">
+                  <label>গন্ডা (০–২০)</label>
+                  <div class="fz-mini-counter">
+                    <button type="button" onclick="AppController.stepField('hc-gonda',-1,0,20)">&minus;</button>
+                    <input type="number" id="hc-gonda" value="0" min="0" max="20" inputmode="numeric" oninput="AppController.runHissaCalc()">
+                    <button type="button" onclick="AppController.stepField('hc-gonda',1,0,20)">+</button>
+                  </div>
+                </div>
+                <div class="fz-dead-field">
+                  <label>কড়া (০–৪)</label>
+                  <div class="fz-mini-counter">
+                    <button type="button" onclick="AppController.stepField('hc-kora',-1,0,4)">&minus;</button>
+                    <input type="number" id="hc-kora" value="0" min="0" max="4" inputmode="numeric" oninput="AppController.runHissaCalc()">
+                    <button type="button" onclick="AppController.stepField('hc-kora',1,0,4)">+</button>
+                  </div>
+                </div>
+                <div class="fz-dead-field">
+                  <label>ক্রান্তি (০–৩)</label>
+                  <div class="fz-mini-counter">
+                    <button type="button" onclick="AppController.stepField('hc-kranti',-1,0,3)">&minus;</button>
+                    <input type="number" id="hc-kranti" value="0" min="0" max="3" inputmode="numeric" oninput="AppController.runHissaCalc()">
+                    <button type="button" onclick="AppController.stepField('hc-kranti',1,0,3)">+</button>
+                  </div>
+                </div>
+                <div class="fz-dead-field">
+                  <label>তিল (০–২০)</label>
+                  <div class="fz-mini-counter">
+                    <button type="button" onclick="AppController.stepField('hc-til',-1,0,20)">&minus;</button>
+                    <input type="number" id="hc-til" value="0" min="0" max="20" inputmode="numeric" oninput="AppController.runHissaCalc()">
+                    <button type="button" onclick="AppController.stepField('hc-til',1,0,20)">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- শতকরা -->
+              <div id="hc-panel-percent" class="fz-field" style="display:none">
+                <div class="fz-field-label"><span><i class="bi bi-percent"></i> শতকরা হিস্যা</span></div>
+                <div class="fz-input-wrap">
+                  <input type="number" id="hc-percent" value="25" inputmode="decimal" oninput="AppController.runHissaCalc()">
+                  <span class="fz-unit-suffix">%</span>
+                </div>
+              </div>
+
+              <!-- দশমিক -->
+              <div id="hc-panel-decimal" class="fz-field">
+                <div class="fz-field-label"><span><i class="bi bi-dot"></i> দশমিক হিস্যা (০.০০ – ১.০০)</span></div>
+                <div class="fz-input-wrap">
+                  <input type="number" step="0.001" id="hc-decimal" value="0.25" inputmode="decimal" oninput="AppController.runHissaCalc()">
+                </div>
+              </div>
+
+              <!-- ভগ্নাংশ -->
+              <div id="hc-panel-fraction" class="fz-assets" style="display:none">
+                <div class="fz-field">
+                  <div class="fz-field-label"><span>লব (উপরের সংখ্যা)</span></div>
+                  <div class="fz-input-wrap">
+                    <input type="number" id="hc-num" value="1" inputmode="numeric" oninput="AppController.runHissaCalc()">
+                  </div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span>হর (নিচের সংখ্যা)</span></div>
+                  <div class="fz-input-wrap">
+                    <input type="number" id="hc-den" value="4" inputmode="numeric" oninput="AppController.runHissaCalc()">
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ধাপ ৩ — ফলাফল -->
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">৩</span>
+              <h3>প্রাপ্ত হিস্যা জমির পরিমাণ</h3>
+            </div>
+            <div class="fz-panel-body">
+
+              <div class="fz-hero">
+                <span class="l">প্রাপ্ত অংশ</span>
+                <span class="v" id="hc-res-percent">২৫.০০০%</span>
+                <div class="sub" id="hc-res-anagonda">৪ আনা ০ গন্ডা ০ কড়া ০ ক্রান্তি ০ তিল</div>
+              </div>
+
+              <div class="fz-katha-note"></div>
+              <div class="fz-stats">
+                <div class="fz-stat"><span class="v" id="hc-res-decimal">০.২৫০০</span><span class="l">অংশ (দশমিক)</span></div>
+                <div class="fz-stat"><span class="v" id="hc-res-fraction">১/৪</span><span class="l">ভগ্নাংশ</span></div>
+                <div class="fz-stat"><span class="v" id="hc-res-satak">২৫.০০</span><span class="l">শতক</span></div>
+                <div class="fz-stat"><span class="v" id="hc-res-katha">১৫.১৫</span><span class="l">কাঠা</span></div>
+                <div class="fz-stat"><span class="v" id="hc-res-bigha">০.৭৫</span><span class="l">বিঘা</span></div>
+                <div class="fz-stat"><span class="v" id="hc-res-sqft">১০৮৯০</span><span class="l">বর্গফুট</span></div>
+                <div class="fz-stat"><span class="v" id="hc-res-sqyard">১২১০</span><span class="l">বর্গগজ</span></div>
+                <div class="fz-stat"><span class="v" id="hc-res-ajutangsha">২৫০০০</span><span class="l">অযুতাংশ</span></div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>

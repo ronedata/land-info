@@ -1,0 +1,97 @@
+        <!-- VIEW 7: Print Studio -->
+        <div id="view-print-studio" class="tool-view-content" style="display:none">
+
+          <div class="fz-warn">
+            <i class="bi bi-cone-striped"></i>
+            <span><b>এই টুলের কাজ চলছে।</b> এখন তথ্য দিয়ে A4 জরিপ প্রতিবেদন
+            তৈরি ও প্রিন্ট করা যায়। <b>একাধিক ম্যাপ লেয়ার (SA/RS/CS), কম্পাস,
+            সাক্ষীগণের স্বাক্ষরের ঘর ও প্রকল্প সংরক্ষণ</b> — এগুলো পরে যোগ হবে।</span>
+          </div>
+
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">১</span>
+              <h3>জমি ও মালিকের তথ্য</h3>
+            </div>
+            <div class="fz-panel-body">
+              <p style="font-size:0.84rem;color:var(--text-muted);line-height:1.7;margin-bottom:12px">
+                যে ঘরগুলো ফাঁকা রাখবেন, প্রতিবেদনে সেখানে <b>ডট লাইন</b> ছাপা হবে —
+                হাতে লিখে নিতে পারবেন।
+              </p>
+              <div class="fz-assets">
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-person"></i> জমি মালিকের নাম</span></div>
+                  <div class="fz-input-wrap"><input type="text" id="print-client-name" placeholder="নাম লিখুন"></div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-geo"></i> মৌজা ও জেএল নং</span></div>
+                  <div class="fz-input-wrap"><input type="text" id="print-mouza" placeholder="যেমন: মিরপুর মৌজা, জেএল- ১২"></div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-file-earmark"></i> খতিয়ান নং</span></div>
+                  <div class="fz-input-wrap"><input type="text" id="print-khotian" placeholder="যেমন: ৪৫৮"></div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-pin-map"></i> দাগ নং</span></div>
+                  <div class="fz-input-wrap"><input type="text" id="print-dag" placeholder="যেমন: ১২৫০"></div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-building"></i> জেলা / উপজেলা</span></div>
+                  <div class="fz-input-wrap"><input type="text" id="print-district" placeholder="যেমন: ঢাকা"></div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label">
+                    <span><i class="bi bi-rulers"></i> ক্ষেত্রফল</span>
+                    <button class="fz-unit-btn active" onclick="AppController.pullAreaFromCanvas()"
+                            title="ক্যানভাসে মাপা ক্ষেত্রফল তুলে আনুন">
+                      <i class="bi bi-download"></i> ক্যানভাস থেকে
+                    </button>
+                  </div>
+                  <div class="fz-input-wrap">
+                    <input type="text" id="print-area-satak" placeholder="০">
+                    <span class="fz-unit-suffix">শতক</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fz-panel">
+            <div class="fz-panel-head">
+              <span class="fz-badge-num">২</span>
+              <h3>আমিন / সার্ভেয়ারের তথ্য</h3>
+            </div>
+            <div class="fz-panel-body">
+              <div class="fz-assets">
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-person-badge"></i> নাম</span></div>
+                  <div class="fz-input-wrap"><input type="text" id="print-surveyor-name" placeholder="সার্ভেয়ারের নাম"></div>
+                </div>
+                <div class="fz-field">
+                  <div class="fz-field-label"><span><i class="bi bi-telephone"></i> ফোন নম্বর</span></div>
+                  <div class="fz-input-wrap"><input type="text" id="print-surveyor-phone" placeholder="যেমন: ০১৭XXXXXXXX"></div>
+                </div>
+              </div>
+
+              <div class="fz-katha-note" style="margin-top:14px"></div>
+
+              <div class="fz-actions">
+                <button class="fz-btn-main" onclick="AppController.triggerPrintReport()">
+                  <i class="bi bi-printer-fill"></i> A4 প্রতিবেদন প্রিন্ট / PDF
+                </button>
+                <div class="fz-btn-row">
+                  <button class="fz-btn-sub" onclick="AppController.openToolModal('canvas-measure')">
+                    <i class="bi bi-rulers"></i> জমি পরিমাপে ফিরে যান
+                  </button>
+                </div>
+              </div>
+
+              <p class="fz-cert-note" style="text-align:left;margin-top:10px">
+                প্রতিবেদনে <b>জমির নকশা</b>, <b>বাহু ও কর্ণের মাপ</b> এবং
+                ক্ষেত্রফল (শতক · কাঠা · বিঘা · বর্গফুট) সব থাকবে।
+                প্রিন্ট ডায়ালগে <b>"Save as PDF"</b> বেছে নিলে PDF হয়ে যাবে।
+              </p>
+            </div>
+          </div>
+
+        </div>
